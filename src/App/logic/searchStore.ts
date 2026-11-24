@@ -16,11 +16,10 @@ class SearchStore {
   status: SearchStatus = "idle";
   error: RequestError | null = null;
   result: ShowsResult = EMPTY_RESULT;
-
-  private controller: AbortController | null = null;
+  controller: AbortController | null = null;
 
   constructor() {
-    makeAutoObservable<this, "controller">(this, {
+    makeAutoObservable(this, {
       controller: false,
       result: observableRef,
     });
@@ -42,12 +41,9 @@ class SearchStore {
     this.page = page;
   }
 
-  startRequest(status: RequestStatus) {
-    this.controller?.abort();
-    this.controller = new AbortController();
+  startRequest(status: RequestStatus, controller: AbortController) {
+    this.controller = controller;
     this.status = status;
-
-    return this.controller.signal;
   }
 
   setResult(result: ShowsResult) {
@@ -62,7 +58,7 @@ class SearchStore {
   }
 
   reset() {
-    this.controller?.abort();
+    this.controller = null;
     this.searchedQuery = "";
     this.genre = null;
     this.page = 1;

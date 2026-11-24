@@ -6,7 +6,12 @@ import { connectServer } from "./connectServer";
 
 export async function loadShows(status: RequestStatus): Promise<TaskResult> {
   const { searchedQuery: query, genre, page } = searchStore;
-  const signal = searchStore.startRequest(status);
+  const controller = new AbortController();
+  const { signal } = controller;
+
+  searchStore.controller?.abort();
+  searchStore.startRequest(status, controller);
+
   const connection = await connectServer();
 
   if (signal.aborted) return { error: null };

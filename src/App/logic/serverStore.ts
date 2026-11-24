@@ -11,12 +11,10 @@ class ServerStore {
     makeAutoObservable(this, { connection: false });
   }
 
-  connect(connection: Promise<TaskResult>) {
+  connect(connection: Promise<TaskResult>, connectingSince: number) {
     this.connection = connection;
-    this.connectingSince = Date.now();
+    this.connectingSince = connectingSince;
     this.status = "connecting";
-
-    return connection;
   }
 
   setStatus(status: ServerStatus) {

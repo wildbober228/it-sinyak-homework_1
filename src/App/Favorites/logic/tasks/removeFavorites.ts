@@ -1,6 +1,6 @@
 import { deleteFavorites } from "~/App/logic/api";
 import { favoritesStore } from "~/App/logic/favoritesStore";
-import { toastStore } from "~/App/logic/toastStore";
+import { showToast } from "~/App/logic/tasks/showToast";
 
 export async function removeFavorites(ids: number[]) {
   if (ids.length === 0) return { error: null };
@@ -11,7 +11,7 @@ export async function removeFavorites(ids: number[]) {
     const { items } = await deleteFavorites(ids);
 
     favoritesStore.setShows(items);
-    toastStore.push(
+    showToast(
       removed.length === 1
         ? { kind: "removed", title: removed[0].name }
         : { kind: "removedMany", count: ids.length },
@@ -19,7 +19,7 @@ export async function removeFavorites(ids: number[]) {
 
     return { error: null };
   } catch (error) {
-    toastStore.push({ kind: "failed" });
+    showToast({ kind: "failed" });
 
     return { error };
   }

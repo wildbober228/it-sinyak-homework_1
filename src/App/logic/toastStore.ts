@@ -1,26 +1,21 @@
 import { makeAutoObservable } from "mobx";
 
-import { MAX_TOASTS } from "~/App/constants";
-import type { ToastEntry, ToastMessage } from "~/App/types";
+import type { ToastEntry } from "~/App/types";
 
 class ToastStore {
   toasts: ToastEntry[] = [];
-
-  private lastId = 0;
+  lastId = 0;
 
   constructor() {
-    makeAutoObservable<this, "lastId">(this, { lastId: false });
+    makeAutoObservable(this);
   }
 
-  push(message: ToastMessage) {
-    this.lastId += 1;
-    this.toasts = [...this.toasts, { ...message, id: this.lastId }].slice(
-      -MAX_TOASTS,
-    );
+  setToasts(toasts: ToastEntry[]) {
+    this.toasts = toasts;
   }
 
-  remove(id: number) {
-    this.toasts = this.toasts.filter((toast) => toast.id !== id);
+  setLastId(id: number) {
+    this.lastId = id;
   }
 }
 

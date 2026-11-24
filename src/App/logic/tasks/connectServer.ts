@@ -26,5 +26,7 @@ export function connectServer(): Promise<TaskResult> {
     )
     .finally(() => clearTimeout(hint));
 
-  return serverStore.connect(connection);
+  serverStore.connect(connection, Date.now());
+
+  return connection;
 }
