@@ -17,19 +17,21 @@ export async function loadShows(status: RequestStatus): Promise<TaskResult> {
   if (signal.aborted) return { error: null };
 
   if (connection.error) {
-    searchStore.setError(toRequestError(connection.error));
+    searchStore.setError("error", toRequestError(connection.error));
 
     return connection;
   }
 
   try {
-    searchStore.setResult(await fetchShows({ query, genre, page }, signal));
+    const result = await fetchShows({ query, genre, page }, signal);
+
+    searchStore.setResult("success", result);
 
     return { error: null };
   } catch (error) {
     if (signal.aborted) return { error: null };
 
-    searchStore.setError(toRequestError(error));
+    searchStore.setError("error", toRequestError(error));
 
     return { error };
   }

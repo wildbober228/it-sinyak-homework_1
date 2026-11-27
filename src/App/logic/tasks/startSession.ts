@@ -16,7 +16,7 @@ export async function startSession() {
 
   try {
     const { items } = await fetchFavorites();
-    favoritesStore.setShows(items);
+    favoritesStore.setShows("ready", items);
 
     return { error: null };
   } catch (error) {

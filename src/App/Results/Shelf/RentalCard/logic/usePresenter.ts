@@ -12,6 +12,10 @@ export function usePresenter({ show }: RentalCardProps) {
   const missing = t("rentalCard.missing");
   const genres = show.genres.map((genre) => t(genre, { ns: "genres" }));
 
+  const rating = show.rating
+    ? t("rentalCard.ratingValue", { rating: show.rating })
+    : t("rentalCard.noRating");
+
   return {
     labels: {
       heading: t("rentalCard.heading"),
@@ -28,9 +32,7 @@ export function usePresenter({ show }: RentalCardProps) {
     year: show.year ?? missing,
     network: show.network ?? missing,
     genres: genres.join(", ") || missing,
-    rating: show.rating
-      ? t("rentalCard.ratingValue", { rating: show.rating })
-      : t("rentalCard.noRating"),
+    rating,
     summary: show.summary || t("rentalCard.noSummary"),
     url: show.url,
   };

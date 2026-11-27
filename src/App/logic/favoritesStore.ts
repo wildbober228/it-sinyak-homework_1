@@ -19,9 +19,9 @@ class FavoritesStore {
     return this.shows.length;
   }
 
-  setShows(shows: Show[]) {
+  setShows(status: FavoritesStatus, shows: Show[]) {
+    this.status = status;
     this.shows = shows;
-    this.status = "ready";
   }
 
   setStatus(status: FavoritesStatus) {

@@ -15,6 +15,9 @@ export type ToastProps = {
 export function usePresenter({ toast }: ToastProps) {
   const text = useToastText(toast);
 
+  const className =
+    toast.kind === "failed" ? `${styles.toast} ${styles.failed}` : styles.toast;
+
   useEffect(() => {
     const timer = setTimeout(() => dismissToast(toast.id), TOAST_DURATION_MS);
 
@@ -22,10 +25,7 @@ export function usePresenter({ toast }: ToastProps) {
   }, [toast.id]);
 
   return {
-    className:
-      toast.kind === "failed"
-        ? `${styles.toast} ${styles.failed}`
-        : styles.toast,
+    className,
     text,
   };
 }

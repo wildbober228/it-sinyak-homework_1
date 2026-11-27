@@ -10,7 +10,7 @@ export async function removeFavorites(ids: number[]) {
   try {
     const { items } = await deleteFavorites(ids);
 
-    favoritesStore.setShows(items);
+    favoritesStore.setShows("ready", items);
     showToast(
       removed.length === 1
         ? { kind: "removed", title: removed[0].name }

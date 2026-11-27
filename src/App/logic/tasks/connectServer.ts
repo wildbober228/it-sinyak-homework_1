@@ -19,14 +19,14 @@ export function connectServer(): Promise<TaskResult> {
         return { error: null };
       },
       (error: unknown) => {
-        serverStore.disconnect();
+        serverStore.setConnection("down", null);
 
         return { error };
       },
     )
     .finally(() => clearTimeout(hint));
 
-  serverStore.connect(connection, Date.now());
+  serverStore.startConnecting("connecting", connection, Date.now());
 
   return connection;
 }

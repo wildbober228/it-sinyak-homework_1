@@ -11,11 +11,13 @@ const placeholders = Array.from(
 export function usePresenter() {
   const { t } = useTranslation();
 
+  const status =
+    serverStore.status === "waking"
+      ? t("rewind.warmingUp")
+      : t("rewind.status");
+
   return {
-    status:
-      serverStore.status === "waking"
-        ? t("rewind.warmingUp")
-        : t("rewind.status"),
+    status,
     placeholders,
   };
 }

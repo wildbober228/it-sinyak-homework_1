@@ -10,11 +10,11 @@ export function usePresenter() {
 
   useSession();
 
+  const className =
+    searchStore.status === "idle" ? `${styles.app} ${styles.idle}` : styles.app;
+
   return {
-    className:
-      searchStore.status === "idle"
-        ? `${styles.app} ${styles.idle}`
-        : styles.app,
+    className,
     eyebrow: t("app.eyebrow"),
     sign: t("app.sign"),
     tagline: t("app.tagline"),

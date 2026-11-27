@@ -46,14 +46,14 @@ class SearchStore {
     this.status = status;
   }
 
-  setResult(result: ShowsResult) {
+  setResult(status: SearchStatus, result: ShowsResult) {
+    this.status = status;
     this.result = result;
     this.page = result.page;
-    this.status = "success";
   }
 
-  setError(error: RequestError) {
-    this.status = "error";
+  setError(status: SearchStatus, error: RequestError) {
+    this.status = status;
     this.error = error;
   }
 

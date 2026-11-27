@@ -13,15 +13,17 @@ export const FavoriteItem = observer(function FavoriteItem(
   const { className, image, title, meta, isActive, starLabel, toggle } =
     usePresenter(props);
 
+  const item = image ? (
+    <img className={styles.poster} src={image} alt="" />
+  ) : (
+    <span className={styles.noPoster} aria-hidden="true">
+      📼
+    </span>
+  );
+
   return (
     <li className={className}>
-      {image ? (
-        <img className={styles.poster} src={image} alt="" />
-      ) : (
-        <span className={styles.noPoster} aria-hidden="true">
-          📼
-        </span>
-      )}
+      {item}
       <span className={styles.text}>
         <span className={styles.title}>{title}</span>
         <span className={styles.meta}>{meta}</span>

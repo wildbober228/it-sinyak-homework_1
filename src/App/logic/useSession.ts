@@ -7,7 +7,7 @@ import { startSession } from "./tasks/startSession";
 
 export function useSession() {
   useEffect(() => {
-    startSession();
+    void startSession();
 
     const heartbeat = setInterval(keepServerAwake, HEARTBEAT_INTERVAL_MS);
 

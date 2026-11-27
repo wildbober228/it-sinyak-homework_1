@@ -30,6 +30,10 @@ export function usePresenter({ show, isPulledOut, onPullOut }: CassetteProps) {
   const isHit = Number(show.rating) >= HIT_RATING;
   const isFavorite = favoritesStore.ids.has(show.id);
 
+  const favoriteLabel = isFavorite
+    ? t("favorites.remove", { title: show.name })
+    : t("favorites.add", { title: show.name });
+
   return {
     className: `${styles.cassette} ${tones[show.id % tones.length]}`,
     title: show.name,
@@ -45,9 +49,7 @@ export function usePresenter({ show, isPulledOut, onPullOut }: CassetteProps) {
     favorite: {
       isActive: isFavorite,
       isBusy: favoritesStore.pendingIds.has(show.id),
-      label: isFavorite
-        ? t("favorites.remove", { title: show.name })
-        : t("favorites.add", { title: show.name }),
+      label: favoriteLabel,
       toggle: () => toggleFavorite(show),
     },
   };

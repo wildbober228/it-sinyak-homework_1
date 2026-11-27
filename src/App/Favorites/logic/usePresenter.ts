@@ -16,8 +16,12 @@ export function usePresenter() {
   const { status, count } = favoritesStore;
   const isReady = status === "ready";
 
+  const label = isReady
+    ? t("favorites.button", { count })
+    : t("favorites.buttonLoading");
+
   const close = () => {
-    removeFavorites([...marked.ids]);
+    void removeFavorites([...marked.ids]);
     marked.clear();
     setIsOpen(false);
   };
@@ -27,9 +31,7 @@ export function usePresenter() {
   return {
     rootRef,
     isOpen,
-    label: isReady
-      ? t("favorites.button", { count })
-      : t("favorites.buttonLoading"),
+    label,
     count: isReady ? String(count) : t("favorites.pending"),
     toggle: isOpen ? close : () => setIsOpen(true),
     markedIds: marked.ids,

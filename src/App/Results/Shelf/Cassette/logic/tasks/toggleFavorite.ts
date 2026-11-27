@@ -16,7 +16,7 @@ export async function toggleFavorite(show: Show) {
       ? await deleteFavorites([show.id])
       : await putFavorite(show.id);
 
-    favoritesStore.setShows(items);
+    favoritesStore.setShows("ready", items);
     showToast({
       kind: isFavorite ? "removed" : "added",
       title: show.name,
