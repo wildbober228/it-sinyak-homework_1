@@ -68,4 +68,4 @@ class SearchStore {
   }
 }
 
-export const searchStore = new SearchStore();
+export const searchStore: Readonly<SearchStore> = new SearchStore();

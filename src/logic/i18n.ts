@@ -8,21 +8,21 @@ import ruGenres from "~/locales/ru/genres.json";
 import ruTranslation from "~/locales/ru/translation.json";
 import type { Language } from "~/types";
 
-function readUrlLanguage(): Language {
+const readUrlLanguage = (): Language => {
   const params = new URLSearchParams(window.location.search);
   const value = params.get(LANGUAGE_PARAM)?.toLowerCase();
 
   return LANGUAGES.find((language) => language === value) ?? DEFAULT_LANGUAGE;
-}
+};
 
-function syncDocument(language: string) {
+const syncDocument = (language: string) => {
   const url = new URL(window.location.href);
 
   url.searchParams.set(LANGUAGE_PARAM, language);
   window.history.replaceState(window.history.state, "", url);
   document.documentElement.lang = language;
   document.title = i18n.t("app.title");
-}
+};
 
 i18n.on("languageChanged", syncDocument);
 

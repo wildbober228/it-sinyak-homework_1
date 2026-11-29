@@ -1,14 +1,27 @@
-import { searchStore } from "~/App/logic/searchStore";
+import type { LoadShowsDeps } from "~/App/logic/tasks/loadShows";
 import { loadShows } from "~/App/logic/tasks/loadShows";
+import type { SearchStatus } from "~/App/types";
 
-export async function searchShows(query: string) {
-  const { searchedQuery, status } = searchStore;
+type SearchShowsDeps = LoadShowsDeps & {
+  search: {
+    readonly status: SearchStatus;
+    setSearchedQuery(query: string): void;
+    setGenre(genre: string | null): void;
+    setPage(page: number): void;
+  };
+};
 
-  if (query === searchedQuery && status !== "error") return { error: null };
+export const searchShows = async (
+  { search, server, api }: SearchShowsDeps,
+  query: string,
+) => {
+  if (query === search.searchedQuery && search.status !== "error") {
+    return { error: null };
+  }
 
-  searchStore.setSearchedQuery(query);
-  searchStore.setGenre(null);
-  searchStore.setPage(1);
+  search.setSearchedQuery(query);
+  search.setGenre(null);
+  search.setPage(1);
 
-  return loadShows("loading");
-}
+  return loadShows({ search, server, api }, "loading");
+};

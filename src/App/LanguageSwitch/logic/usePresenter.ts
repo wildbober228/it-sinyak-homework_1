@@ -1,10 +1,24 @@
 import { useTranslation } from "react-i18next";
 
 import { LANGUAGES } from "~/constants";
+import type { Language } from "~/types";
 
 import { changeLanguage } from "./tasks/changeLanguage";
 
-export function usePresenter() {
+type LanguageOption = {
+  code: Language;
+  short: string;
+  name: string;
+  isActive: boolean;
+  onSelect: () => void;
+};
+
+type LanguageSwitchViewModel = {
+  label: string;
+  options: LanguageOption[];
+};
+
+export const usePresenter = (): LanguageSwitchViewModel => {
   const { t, i18n } = useTranslation();
 
   return {
@@ -14,7 +28,7 @@ export function usePresenter() {
       short: language.toUpperCase(),
       name: t("language.name", { lng: language }),
       isActive: i18n.resolvedLanguage === language,
-      onSelect: () => changeLanguage(language),
+      onSelect: () => changeLanguage({ i18n }, language),
     })),
   };
-}
+};

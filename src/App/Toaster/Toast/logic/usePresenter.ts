@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 
+import { toastStore } from "~/App/logic/toastStore";
 import { TOAST_DURATION_MS } from "~/App/Toaster/Toast/constants";
 import type { ToastEntry } from "~/App/types";
 
@@ -12,14 +13,24 @@ export type ToastProps = {
   toast: ToastEntry;
 };
 
-export function usePresenter({ toast }: ToastProps) {
+type ToastViewModel = {
+  className: string;
+  text: string;
+};
+
+const deps = { toasts: toastStore };
+
+export const usePresenter = ({ toast }: ToastProps): ToastViewModel => {
   const text = useToastText(toast);
 
   const className =
     toast.kind === "failed" ? `${styles.toast} ${styles.failed}` : styles.toast;
 
   useEffect(() => {
-    const timer = setTimeout(() => dismissToast(toast.id), TOAST_DURATION_MS);
+    const timer = setTimeout(
+      () => dismissToast(deps, toast.id),
+      TOAST_DURATION_MS,
+    );
 
     return () => clearTimeout(timer);
   }, [toast.id]);
@@ -28,4 +39,4 @@ export function usePresenter({ toast }: ToastProps) {
     className,
     text,
   };
-}
+};

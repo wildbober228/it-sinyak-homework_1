@@ -7,7 +7,30 @@ export type RentalCardProps = {
   show: Show;
 };
 
-export function usePresenter({ show }: RentalCardProps) {
+type RentalCardLabels = {
+  heading: string;
+  year: string;
+  network: string;
+  genres: string;
+  rating: string;
+  rent: string;
+};
+
+type RentalCardViewModel = {
+  labels: RentalCardLabels;
+  catalogNumber: string;
+  title: string;
+  year: string;
+  network: string;
+  genres: string;
+  rating: string;
+  summary: string;
+  url: string;
+};
+
+export const usePresenter = ({
+  show,
+}: RentalCardProps): RentalCardViewModel => {
   const { t } = useTranslation();
   const missing = t("rentalCard.missing");
   const genres = show.genres.map((genre) => t(genre, { ns: "genres" }));
@@ -36,4 +59,4 @@ export function usePresenter({ show }: RentalCardProps) {
     summary: show.summary || t("rentalCard.noSummary"),
     url: show.url,
   };
-}
+};

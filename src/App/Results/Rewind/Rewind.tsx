@@ -6,7 +6,7 @@ import { usePresenter } from "./logic/usePresenter";
 
 import styles from "./Rewind.module.css";
 
-export const Rewind = observer(function Rewind() {
+export const Rewind = observer(() => {
   const { status, placeholders } = usePresenter();
 
   return (

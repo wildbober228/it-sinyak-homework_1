@@ -8,9 +8,9 @@ type CoverProps = {
   hitLabel: string | null;
 };
 
-export const Cover = observer(function Cover(props: CoverProps) {
-  const poster = props.image ? (
-    <img className={styles.poster} src={props.image} alt="" />
+export const Cover = observer(({ title, image, hitLabel }: CoverProps) => {
+  const poster = image ? (
+    <img className={styles.poster} src={image} alt="" />
   ) : (
     <span className={styles.noPoster} aria-hidden="true">
       📼
@@ -24,8 +24,8 @@ export const Cover = observer(function Cover(props: CoverProps) {
         <span>PAL · Hi-Fi</span>
       </span>
       {poster}
-      <span className={styles.caption}>{props.title}</span>
-      {props.hitLabel && <span className={styles.hit}>{props.hitLabel}</span>}
+      <span className={styles.caption}>{title}</span>
+      {hitLabel && <span className={styles.hit}>{hitLabel}</span>}
     </span>
   );
 });

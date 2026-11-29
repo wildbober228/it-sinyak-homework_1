@@ -31,4 +31,4 @@ class ServerStore {
   }
 }
 
-export const serverStore = new ServerStore();
+export const serverStore: Readonly<ServerStore> = new ServerStore();

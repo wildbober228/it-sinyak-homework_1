@@ -1,5 +1,12 @@
-import { toastStore } from "~/App/logic/toastStore";
+import type { ToastEntry } from "~/App/types";
 
-export function dismissToast(id: number) {
-  toastStore.setToasts(toastStore.toasts.filter((toast) => toast.id !== id));
-}
+type DismissToastDeps = {
+  toasts: {
+    readonly toasts: readonly ToastEntry[];
+    setToasts(toasts: ToastEntry[]): void;
+  };
+};
+
+export const dismissToast = ({ toasts }: DismissToastDeps, id: number) => {
+  toasts.setToasts(toasts.toasts.filter((toast) => toast.id !== id));
+};

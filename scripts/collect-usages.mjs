@@ -11,7 +11,7 @@ const NAMED_IMPORT =
 const NAMESPACE_IMPORT = /import\s+\*\s+as\s+[\w$]+\s+from\s*["']([^"']+)["']/g;
 const IMPORTED_NAME = /^(?:type\s+)?([\w$]+)/;
 
-export function collectUsages(srcDir) {
+export const collectUsages = (srcDir) => {
   const files = readdirSync(srcDir, { recursive: true })
     .filter((file) => /\.tsx?$/.test(file))
     .map((file) => join(srcDir, file));
@@ -69,4 +69,4 @@ export function collectUsages(srcDir) {
   }
 
   return usages;
-}
+};

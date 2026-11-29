@@ -1,9 +1,24 @@
 import { useTranslation } from "react-i18next";
 
+import { api } from "~/App/logic/api";
 import { searchStore } from "~/App/logic/searchStore";
+import { serverStore } from "~/App/logic/serverStore";
 import { loadShows } from "~/App/logic/tasks/loadShows";
 
-export function usePresenter() {
+type ResultsViewModel = {
+  label: string;
+  isLoading: boolean;
+  isError: boolean;
+  isEmpty: boolean;
+  hasResults: boolean;
+  summary: string;
+  errorMessage: string;
+  retry: () => void;
+};
+
+const deps = { search: searchStore, server: serverStore, api };
+
+export const usePresenter = (): ResultsViewModel => {
   const { t } = useTranslation();
   const { status, genre, error, result } = searchStore;
   const { total, found } = result;
@@ -29,6 +44,6 @@ export function usePresenter() {
     hasResults: hasData && total > 0,
     summary,
     errorMessage,
-    retry: () => loadShows("loading"),
+    retry: () => loadShows(deps, "loading"),
   };
-}
+};

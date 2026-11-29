@@ -1,14 +1,22 @@
-import { pingServer } from "~/App/logic/api";
-import { serverStore } from "~/App/logic/serverStore";
+import type { ServerStatus } from "~/App/types";
 
-export async function keepServerAwake() {
-  if (serverStore.status !== "ready") return { error: null };
+type KeepServerAwakeDeps = {
+  server: {
+    readonly status: ServerStatus;
+  };
+  api: {
+    pingServer(): Promise<unknown>;
+  };
+};
+
+export const keepServerAwake = async ({ server, api }: KeepServerAwakeDeps) => {
+  if (server.status !== "ready") return { error: null };
 
   try {
-    await pingServer();
+    await api.pingServer();
 
     return { error: null };
   } catch (error) {
     return { error };
   }
-}
+};

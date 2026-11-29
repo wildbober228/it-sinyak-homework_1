@@ -1,3 +1,3 @@
-export function padCatalogNumber(id: number) {
+export const padCatalogNumber = (id: number) => {
   return String(id).padStart(5, "0");
-}
+};

@@ -8,7 +8,7 @@ import { RentalCard } from "./RentalCard/RentalCard";
 
 import styles from "./Shelf.module.css";
 
-export const Shelf = observer(function Shelf() {
+export const Shelf = observer(() => {
   const { className, isUpdating, label, cassettes, pulledOut } = usePresenter();
 
   return (

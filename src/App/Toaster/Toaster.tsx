@@ -5,7 +5,7 @@ import { Toast } from "./Toast/Toast";
 
 import styles from "./Toaster.module.css";
 
-export const Toaster = observer(function Toaster() {
+export const Toaster = observer(() => {
   const { label, toasts } = usePresenter();
 
   return (

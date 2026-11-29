@@ -6,13 +6,14 @@ import {
   featureOf,
   layerOf,
 } from "./feature-layout.mjs";
+import { collectPrivacyProblems } from "./logic-privacy.mjs";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const SRC = join(ROOT, "src");
 
 const display = (path) => relative(ROOT, path).split(sep).join("/");
 
-function commonFeature(dirs) {
+const commonFeature = (dirs) => {
   const [first, ...rest] = [...dirs].map((dir) => featureOf(dir).split(sep));
   let length = first.length;
 
@@ -27,9 +28,9 @@ function commonFeature(dirs) {
   while (basename(ancestor) === "components") ancestor = dirname(ancestor);
 
   return ancestor;
-}
+};
 
-function findProblem(file, source, name, importerDirs) {
+const findProblem = (file, source, name, importerDirs) => {
   const where = `${display(file)}: «${name}»`;
   const isUsedInside =
     source.match(new RegExp(`\\b${name}\\b`, "g")).length > 1;
@@ -48,11 +49,12 @@ function findProblem(file, source, name, importerDirs) {
   return target === featureOf(moduleDir)
     ? null
     : `${where} — ближайшая общая фича мест использования ${display(target)}/, перенеси в ${display(join(target, layerOf(moduleDir)))}/`;
-}
+};
 
-const problems = collectLayoutProblems(SRC).map(
-  ([file, problem]) => `${display(file)}: ${problem}`,
-);
+const problems = [
+  ...collectLayoutProblems(SRC),
+  ...collectPrivacyProblems(SRC),
+].map(([file, problem]) => `${display(file)}: ${problem}`);
 let checked = 0;
 
 for (const [file, { source, exports }] of collectUsages(SRC)) {
@@ -67,11 +69,11 @@ for (const [file, { source, exports }] of collectUsages(SRC)) {
 if (problems.length > 0) {
   console.error(problems.join("\n"));
   console.error(
-    `\nНарушений: ${problems.length}. Правила — ARCHITECTURE.md, разделы 1 и 2.`,
+    `\nНарушений: ${problems.length}. Правила — ARCHITECTURE.md, разделы 2 и 3.`,
   );
   process.exit(1);
 }
 
 console.log(
-  `Раскладка и размещение экспортов: проверено ${checked}, нарушений нет.`,
+  `Раскладка, приватность logic/ и размещение экспортов: проверено ${checked}, нарушений нет.`,
 );

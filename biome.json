@@ -21,6 +21,11 @@
       "semicolons": "always"
     }
   },
+  "plugins": [
+    "./biome-plugins/no-function.grit",
+    "./biome-plugins/destructure-props.grit",
+    "./biome-plugins/destructure-deps.grit"
+  ],
   "linter": {
     "enabled": true,
     "rules": {
@@ -69,6 +74,14 @@
                       "mobx-react-lite"
                     ],
                     "message": "Таски не зависят от React (ARCHITECTURE.md, «Таски»)."
+                  },
+                  {
+                    "group": [
+                      "~/**/logic/*Store",
+                      "~/**/logic/api",
+                      "~/logic/i18n"
+                    ],
+                    "message": "Таска получает сторы, api и i18n через deps (ARCHITECTURE.md, «Таски»)."
                   }
                 ]
               }

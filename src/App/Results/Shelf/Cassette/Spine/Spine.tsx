@@ -9,14 +9,16 @@ type SpineProps = {
   hitLabel: string | null;
 };
 
-export const Spine = observer(function Spine(props: SpineProps) {
-  return (
-    <span className={styles.spine}>
-      <span className={styles.brand}>VHS</span>
-      {props.hitLabel && <span className={styles.hit}>{props.hitLabel}</span>}
-      <span className={styles.title}>{props.title}</span>
-      {props.year && <span className={styles.year}>{props.year}</span>}
-      <span className={styles.label}>{props.catalogNumber}</span>
-    </span>
-  );
-});
+export const Spine = observer(
+  ({ title, year, catalogNumber, hitLabel }: SpineProps) => {
+    return (
+      <span className={styles.spine}>
+        <span className={styles.brand}>VHS</span>
+        {hitLabel && <span className={styles.hit}>{hitLabel}</span>}
+        <span className={styles.title}>{title}</span>
+        {year && <span className={styles.year}>{year}</span>}
+        <span className={styles.label}>{catalogNumber}</span>
+      </span>
+    );
+  },
+);

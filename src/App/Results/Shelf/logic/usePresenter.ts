@@ -3,10 +3,25 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { searchStore } from "~/App/logic/searchStore";
+import type { Show } from "~/App/types";
 
 import styles from "~/App/Results/Shelf/Shelf.module.css";
 
-export function usePresenter() {
+type CassetteItem = {
+  show: Show;
+  isPulledOut: boolean;
+  pullOut: () => void;
+};
+
+type ShelfViewModel = {
+  className: string;
+  isUpdating: boolean;
+  label: string;
+  cassettes: CassetteItem[];
+  pulledOut: Show | undefined;
+};
+
+export const usePresenter = (): ShelfViewModel => {
   const { t } = useTranslation();
   const { status, result } = searchStore;
   const shows = result.items;
@@ -25,4 +40,4 @@ export function usePresenter() {
     })),
     pulledOut,
   };
-}
+};

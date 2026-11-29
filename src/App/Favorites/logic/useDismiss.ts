@@ -1,11 +1,11 @@
 import type { RefObject } from "react";
 import { useEffect, useEffectEvent } from "react";
 
-export function useDismiss(
+export const useDismiss = (
   ref: RefObject<HTMLElement | null>,
   isOpen: boolean,
   onDismiss: () => void,
-) {
+) => {
   const dismiss = useEffectEvent(onDismiss);
 
   useEffect(() => {
@@ -30,4 +30,4 @@ export function useDismiss(
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [isOpen, ref]);
-}
+};

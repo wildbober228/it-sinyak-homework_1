@@ -9,16 +9,18 @@ type GenreChipProps = {
   onSelect: () => void;
 };
 
-export const GenreChip = observer(function GenreChip(props: GenreChipProps) {
-  return (
-    <button
-      className={styles.plate}
-      type="button"
-      onClick={props.onSelect}
-      aria-pressed={props.isActive}
-    >
-      {props.label}
-      <span className={styles.count}>{props.count}</span>
-    </button>
-  );
-});
+export const GenreChip = observer(
+  ({ label, count, isActive, onSelect }: GenreChipProps) => {
+    return (
+      <button
+        className={styles.plate}
+        type="button"
+        onClick={onSelect}
+        aria-pressed={isActive}
+      >
+        {label}
+        <span className={styles.count}>{count}</span>
+      </button>
+    );
+  },
+);

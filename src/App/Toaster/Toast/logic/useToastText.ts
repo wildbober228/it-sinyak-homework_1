@@ -2,7 +2,7 @@ import { useTranslation } from "react-i18next";
 
 import type { ToastEntry } from "~/App/types";
 
-export function useToastText(toast: ToastEntry) {
+export const useToastText = (toast: ToastEntry) => {
   const { t } = useTranslation();
 
   switch (toast.kind) {
@@ -15,4 +15,4 @@ export function useToastText(toast: ToastEntry) {
     case "failed":
       return t("toast.failed");
   }
-}
+};

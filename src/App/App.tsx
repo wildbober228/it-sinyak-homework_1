@@ -10,7 +10,7 @@ import { WarmUp } from "./WarmUp/WarmUp";
 
 import styles from "./App.module.css";
 
-export const App = observer(function App() {
+export const App = observer(() => {
   const { className, eyebrow, sign, tagline, taglineAccent } = usePresenter();
 
   return (

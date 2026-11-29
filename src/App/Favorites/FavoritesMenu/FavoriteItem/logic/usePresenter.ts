@@ -10,7 +10,21 @@ export type FavoriteItemProps = {
   onToggle: () => void;
 };
 
-export function usePresenter({ show, isMarked, onToggle }: FavoriteItemProps) {
+type FavoriteItemViewModel = {
+  className: string;
+  image: string | null;
+  title: string;
+  meta: string;
+  isActive: boolean;
+  starLabel: string;
+  toggle: () => void;
+};
+
+export const usePresenter = ({
+  show,
+  isMarked,
+  onToggle,
+}: FavoriteItemProps): FavoriteItemViewModel => {
   const { t } = useTranslation();
 
   const starLabel = isMarked
@@ -26,4 +40,4 @@ export function usePresenter({ show, isMarked, onToggle }: FavoriteItemProps) {
     starLabel,
     toggle: onToggle,
   };
-}
+};

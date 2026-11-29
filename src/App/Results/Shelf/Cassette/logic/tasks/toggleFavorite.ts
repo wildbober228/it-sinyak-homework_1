@@ -1,33 +1,51 @@
-import { deleteFavorites } from "~/App/logic/api";
-import { favoritesStore } from "~/App/logic/favoritesStore";
+import type { ShowToastDeps } from "~/App/logic/tasks/showToast";
 import { showToast } from "~/App/logic/tasks/showToast";
-import { putFavorite } from "~/App/Results/Shelf/Cassette/logic/api";
-import type { Show } from "~/App/types";
+import type { FavoritesList, FavoritesStatus, Show } from "~/App/types";
 
-export async function toggleFavorite(show: Show) {
-  if (favoritesStore.pendingIds.has(show.id)) return { error: null };
+type ToggleFavoriteDeps = ShowToastDeps & {
+  favorites: {
+    readonly ids: ReadonlySet<number>;
+    readonly pendingIds: ReadonlySet<number>;
+    startPending(id: number): void;
+    endPending(id: number): void;
+    setShows(status: FavoritesStatus, shows: Show[]): void;
+  };
+  api: {
+    deleteFavorites(ids: number[]): Promise<FavoritesList>;
+  };
+  putFavorite(id: number): Promise<FavoritesList>;
+};
 
-  const isFavorite = favoritesStore.ids.has(show.id);
+export const toggleFavorite = async (
+  { favorites, toasts, api, putFavorite }: ToggleFavoriteDeps,
+  show: Show,
+) => {
+  if (favorites.pendingIds.has(show.id)) return { error: null };
 
-  favoritesStore.startPending(show.id);
+  const isFavorite = favorites.ids.has(show.id);
+
+  favorites.startPending(show.id);
 
   try {
     const { items } = isFavorite
-      ? await deleteFavorites([show.id])
+      ? await api.deleteFavorites([show.id])
       : await putFavorite(show.id);
 
-    favoritesStore.setShows("ready", items);
-    showToast({
-      kind: isFavorite ? "removed" : "added",
-      title: show.name,
-    });
+    favorites.setShows("ready", items);
+    showToast(
+      { toasts },
+      {
+        kind: isFavorite ? "removed" : "added",
+        title: show.name,
+      },
+    );
 
     return { error: null };
   } catch (error) {
-    showToast({ kind: "failed" });
+    showToast({ toasts }, { kind: "failed" });
 
     return { error };
   } finally {
-    favoritesStore.endPending(show.id);
+    favorites.endPending(show.id);
   }
-}
+};

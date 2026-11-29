@@ -5,13 +5,23 @@ export type NoSignalProps = {
   onRetry: () => void;
 };
 
-export function usePresenter({ message, onRetry }: NoSignalProps) {
+type NoSignalViewModel = {
+  title: string;
+  text: string;
+  retryLabel: string;
+  retry: () => void;
+};
+
+export const usePresenter = ({
+  message,
+  onRetry,
+}: NoSignalProps): NoSignalViewModel => {
   const { t } = useTranslation();
 
   return {
     title: t("noSignal.title"),
-    message,
+    text: message,
     retryLabel: t("noSignal.retry"),
     retry: onRetry,
   };
-}
+};

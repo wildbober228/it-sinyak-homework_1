@@ -1,38 +1,63 @@
-import { fetchShows, toRequestError } from "~/App/logic/api";
-import { searchStore } from "~/App/logic/searchStore";
-import type { RequestStatus, TaskResult } from "~/App/types";
+import type {
+  RequestError,
+  RequestStatus,
+  SearchStatus,
+  ShowsQuery,
+  ShowsResult,
+  TaskResult,
+} from "~/App/types";
 
+import type { ConnectServerDeps } from "./connectServer";
 import { connectServer } from "./connectServer";
 
-export async function loadShows(status: RequestStatus): Promise<TaskResult> {
-  const { searchedQuery: query, genre, page } = searchStore;
+export type LoadShowsDeps = ConnectServerDeps & {
+  search: {
+    readonly searchedQuery: string;
+    readonly genre: string | null;
+    readonly page: number;
+    readonly controller: AbortController | null;
+    startRequest(status: RequestStatus, controller: AbortController): void;
+    setResult(status: SearchStatus, result: ShowsResult): void;
+    setError(status: SearchStatus, error: RequestError): void;
+  };
+  api: {
+    fetchShows(query: ShowsQuery, signal: AbortSignal): Promise<ShowsResult>;
+    toRequestError(error: unknown): RequestError;
+  };
+};
+
+export const loadShows = async (
+  { search, server, api }: LoadShowsDeps,
+  status: RequestStatus,
+): Promise<TaskResult> => {
+  const { searchedQuery: query, genre, page } = search;
   const controller = new AbortController();
   const { signal } = controller;
 
-  searchStore.controller?.abort();
-  searchStore.startRequest(status, controller);
+  search.controller?.abort();
+  search.startRequest(status, controller);
 
-  const connection = await connectServer();
+  const connection = await connectServer({ server, api });
 
   if (signal.aborted) return { error: null };
 
   if (connection.error) {
-    searchStore.setError("error", toRequestError(connection.error));
+    search.setError("error", api.toRequestError(connection.error));
 
     return connection;
   }
 
   try {
-    const result = await fetchShows({ query, genre, page }, signal);
+    const result = await api.fetchShows({ query, genre, page }, signal);
 
-    searchStore.setResult("success", result);
+    search.setResult("success", result);
 
     return { error: null };
   } catch (error) {
     if (signal.aborted) return { error: null };
 
-    searchStore.setError("error", toRequestError(error));
+    search.setError("error", api.toRequestError(error));
 
     return { error };
   }
-}
+};

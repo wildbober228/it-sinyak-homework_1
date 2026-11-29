@@ -1,10 +1,33 @@
 import { useTranslation } from "react-i18next";
 
+import { api } from "~/App/logic/api";
 import { searchStore } from "~/App/logic/searchStore";
+import { serverStore } from "~/App/logic/serverStore";
 
 import { goToPage } from "./tasks/goToPage";
 
-export function usePresenter() {
+type PageItem = {
+  number: number;
+  ariaCurrent: "page" | undefined;
+  onSelect: () => void;
+};
+
+type PaginationViewModel = {
+  label: string;
+  shelfLabel: string;
+  prevLabel: string;
+  nextLabel: string;
+  isVisible: boolean;
+  pages: PageItem[];
+  isFirst: boolean;
+  isLast: boolean;
+  goPrev: () => void;
+  goNext: () => void;
+};
+
+const deps = { search: searchStore, server: serverStore, api };
+
+export const usePresenter = (): PaginationViewModel => {
   const { t } = useTranslation();
   const { page, result } = searchStore;
   const { pageCount } = result;
@@ -15,7 +38,7 @@ export function usePresenter() {
     return {
       number,
       ariaCurrent: number === page ? ("page" as const) : undefined,
-      onSelect: () => goToPage(number),
+      onSelect: () => goToPage(deps, number),
     };
   });
 
@@ -28,7 +51,7 @@ export function usePresenter() {
     pages,
     isFirst: page === 1,
     isLast: page === pageCount,
-    goPrev: () => goToPage(page - 1),
-    goNext: () => goToPage(page + 1),
+    goPrev: () => goToPage(deps, page - 1),
+    goNext: () => goToPage(deps, page + 1),
   };
-}
+};

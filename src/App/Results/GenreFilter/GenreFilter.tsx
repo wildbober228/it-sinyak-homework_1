@@ -5,7 +5,7 @@ import { usePresenter } from "./logic/usePresenter";
 
 import styles from "./GenreFilter.module.css";
 
-export const GenreFilter = observer(function GenreFilter() {
+export const GenreFilter = observer(() => {
   const { label, hasGenres, chips } = usePresenter();
 
   return (

@@ -19,4 +19,4 @@ class ToastStore {
   }
 }
 
-export const toastStore = new ToastStore();
+export const toastStore: Readonly<ToastStore> = new ToastStore();

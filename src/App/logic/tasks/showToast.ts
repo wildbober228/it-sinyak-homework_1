@@ -1,12 +1,18 @@
 import { MAX_TOASTS } from "~/App/constants";
-import { toastStore } from "~/App/logic/toastStore";
-import type { ToastMessage } from "~/App/types";
+import type { ToastEntry, ToastMessage } from "~/App/types";
 
-export function showToast(message: ToastMessage) {
-  const id = toastStore.lastId + 1;
+export type ShowToastDeps = {
+  toasts: {
+    readonly toasts: readonly ToastEntry[];
+    readonly lastId: number;
+    setToasts(toasts: ToastEntry[]): void;
+    setLastId(id: number): void;
+  };
+};
 
-  toastStore.setLastId(id);
-  toastStore.setToasts(
-    [...toastStore.toasts, { ...message, id }].slice(-MAX_TOASTS),
-  );
-}
+export const showToast = ({ toasts }: ShowToastDeps, message: ToastMessage) => {
+  const id = toasts.lastId + 1;
+
+  toasts.setLastId(id);
+  toasts.setToasts([...toasts.toasts, { ...message, id }].slice(-MAX_TOASTS));
+};

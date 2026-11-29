@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-export function useNow(isTicking: boolean) {
+export const useNow = (isTicking: boolean) => {
   const [now, setNow] = useState(Date.now);
 
   useEffect(() => {
@@ -15,4 +15,4 @@ export function useNow(isTicking: boolean) {
   }, [isTicking]);
 
   return now;
-}
+};

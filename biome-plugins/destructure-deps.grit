@@ -1,0 +1,6 @@
+language js
+
+JsArrowFunctionExpression() as $task where {
+  $task <: r"^(?:async\s*)?\(\s*deps\s*[:,)][\s\S]*",
+  register_diagnostic(span=$task, message="Зависимости таски раскрываем в сигнатуре: ({ search, api }: LoadShowsDeps) (ARCHITECTURE.md, «Таски»).")
+}

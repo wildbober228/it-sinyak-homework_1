@@ -1,11 +1,21 @@
-import { searchStore } from "~/App/logic/searchStore";
+import type { LoadShowsDeps } from "~/App/logic/tasks/loadShows";
 import { loadShows } from "~/App/logic/tasks/loadShows";
 
-export async function selectGenre(genre: string | null) {
-  if (genre === searchStore.genre) return { error: null };
+type SelectGenreDeps = LoadShowsDeps & {
+  search: {
+    setGenre(genre: string | null): void;
+    setPage(page: number): void;
+  };
+};
 
-  searchStore.setGenre(genre);
-  searchStore.setPage(1);
+export const selectGenre = async (
+  { search, server, api }: SelectGenreDeps,
+  genre: string | null,
+) => {
+  if (genre === search.genre) return { error: null };
 
-  return loadShows("updating");
-}
+  search.setGenre(genre);
+  search.setPage(1);
+
+  return loadShows({ search, server, api }, "updating");
+};

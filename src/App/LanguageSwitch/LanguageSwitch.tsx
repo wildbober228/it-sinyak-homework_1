@@ -4,7 +4,7 @@ import { usePresenter } from "./logic/usePresenter";
 
 import styles from "./LanguageSwitch.module.css";
 
-export const LanguageSwitch = observer(function LanguageSwitch() {
+export const LanguageSwitch = observer(() => {
   const { label, options } = usePresenter();
 
   return (

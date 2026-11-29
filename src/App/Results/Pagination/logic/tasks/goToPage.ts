@@ -1,10 +1,19 @@
-import { searchStore } from "~/App/logic/searchStore";
+import type { LoadShowsDeps } from "~/App/logic/tasks/loadShows";
 import { loadShows } from "~/App/logic/tasks/loadShows";
 
-export async function goToPage(page: number) {
-  if (page === searchStore.page) return { error: null };
+type GoToPageDeps = LoadShowsDeps & {
+  search: {
+    setPage(page: number): void;
+  };
+};
 
-  searchStore.setPage(page);
+export const goToPage = async (
+  { search, server, api }: GoToPageDeps,
+  page: number,
+) => {
+  if (page === search.page) return { error: null };
 
-  return loadShows("updating");
-}
+  search.setPage(page);
+
+  return loadShows({ search, server, api }, "updating");
+};

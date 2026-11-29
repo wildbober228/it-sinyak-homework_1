@@ -1,0 +1,9 @@
+language js
+
+or {
+  JsFunctionDeclaration(),
+  JsFunctionExpression(),
+  JsFunctionExportDefaultDeclaration()
+} as $fn where {
+  register_diagnostic(span=$fn, message="Пишем стрелочные функции, а не function (ARCHITECTURE.md, «Функции»).")
+}

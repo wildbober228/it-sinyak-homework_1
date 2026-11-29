@@ -6,7 +6,7 @@ import { usePresenter } from "./logic/usePresenter";
 
 import styles from "./WarmUp.module.css";
 
-export const WarmUp = observer(function WarmUp() {
+export const WarmUp = observer(() => {
   const { isVisible, isDown, title, text, elapsed, retryLabel, retry } =
     usePresenter();
 

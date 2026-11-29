@@ -5,7 +5,7 @@ import { usePresenter } from "./logic/usePresenter";
 
 import styles from "./RentalCard.module.css";
 
-export const RentalCard = observer(function RentalCard(props: RentalCardProps) {
+export const RentalCard = observer(({ show }: RentalCardProps) => {
   const {
     labels,
     catalogNumber,
@@ -16,7 +16,7 @@ export const RentalCard = observer(function RentalCard(props: RentalCardProps) {
     rating,
     summary,
     url,
-  } = usePresenter(props);
+  } = usePresenter({ show });
 
   return (
     <article className={styles.card}>

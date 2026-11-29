@@ -1,0 +1,6 @@
+language js
+
+`observer($component)` where {
+  $component <: r"^\(\s*[A-Za-z_$][\w$]*\s*[:,)][\s\S]*",
+  register_diagnostic(span=$component, message="Props раскрываем в сигнатуре: ({ title, onClick }: Props) (ARCHITECTURE.md, «View»).")
+}

@@ -6,7 +6,7 @@ import { usePresenter } from "./logic/usePresenter";
 
 import styles from "./EmptyShelf.module.css";
 
-export const EmptyShelf = observer(function EmptyShelf() {
+export const EmptyShelf = observer(() => {
   const { title, text } = usePresenter();
 
   return (

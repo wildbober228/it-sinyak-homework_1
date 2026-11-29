@@ -5,7 +5,15 @@ import { useSession } from "./useSession";
 
 import styles from "~/App/App.module.css";
 
-export function usePresenter() {
+type AppViewModel = {
+  className: string;
+  eyebrow: string;
+  sign: string;
+  tagline: string;
+  taglineAccent: string;
+};
+
+export const usePresenter = (): AppViewModel => {
   const { t } = useTranslation();
 
   useSession();
@@ -20,4 +28,4 @@ export function usePresenter() {
     tagline: t("app.tagline"),
     taglineAccent: t("app.taglineAccent"),
   };
-}
+};

@@ -10,7 +10,7 @@ import { Shelf } from "./Shelf/Shelf";
 
 import styles from "./Results.module.css";
 
-export const Results = observer(function Results() {
+export const Results = observer(() => {
   const {
     label,
     isLoading,

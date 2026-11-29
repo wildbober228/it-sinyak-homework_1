@@ -1,14 +1,29 @@
+import type { RefObject } from "react";
 import { useRef, useState } from "react";
 
 import { useTranslation } from "react-i18next";
 
+import { api } from "~/App/logic/api";
 import { favoritesStore } from "~/App/logic/favoritesStore";
+import { toastStore } from "~/App/logic/toastStore";
 
 import { removeFavorites } from "./tasks/removeFavorites";
 import { useDismiss } from "./useDismiss";
 import { useMarkedIds } from "./useMarkedIds";
 
-export function usePresenter() {
+type FavoritesViewModel = {
+  rootRef: RefObject<HTMLDivElement | null>;
+  isOpen: boolean;
+  label: string;
+  count: string;
+  toggle: () => void;
+  markedIds: ReadonlySet<number>;
+  toggleMark: (id: number) => void;
+};
+
+const deps = { favorites: favoritesStore, toasts: toastStore, api };
+
+export const usePresenter = (): FavoritesViewModel => {
   const { t } = useTranslation();
   const rootRef = useRef<HTMLDivElement>(null);
   const [isOpen, setIsOpen] = useState(false);
@@ -21,7 +36,7 @@ export function usePresenter() {
     : t("favorites.buttonLoading");
 
   const close = () => {
-    void removeFavorites([...marked.ids]);
+    void removeFavorites(deps, [...marked.ids]);
     marked.clear();
     setIsOpen(false);
   };
@@ -37,4 +52,4 @@ export function usePresenter() {
     markedIds: marked.ids,
     toggleMark: marked.toggle,
   };
-}
+};

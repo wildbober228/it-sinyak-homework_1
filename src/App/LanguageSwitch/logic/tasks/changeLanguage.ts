@@ -1,6 +1,14 @@
-import { i18n } from "~/logic/i18n";
 import type { Language } from "~/types";
 
-export function changeLanguage(language: Language) {
+type ChangeLanguageDeps = {
+  i18n: {
+    changeLanguage(language: Language): unknown;
+  };
+};
+
+export const changeLanguage = (
+  { i18n }: ChangeLanguageDeps,
+  language: Language,
+) => {
   i18n.changeLanguage(language);
-}
+};

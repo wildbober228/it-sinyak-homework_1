@@ -1,10 +1,16 @@
-import { searchStore } from "~/App/logic/searchStore";
+type ChangeQueryDeps = {
+  search: {
+    readonly controller: AbortController | null;
+    setQuery(query: string): void;
+    reset(): void;
+  };
+};
 
-export function changeQuery(value: string) {
-  searchStore.setQuery(value);
+export const changeQuery = ({ search }: ChangeQueryDeps, value: string) => {
+  search.setQuery(value);
 
   if (value.trim()) return;
 
-  searchStore.controller?.abort();
-  searchStore.reset();
-}
+  search.controller?.abort();
+  search.reset();
+};

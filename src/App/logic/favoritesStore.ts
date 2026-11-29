@@ -37,4 +37,4 @@ class FavoritesStore {
   }
 }
 
-export const favoritesStore = new FavoritesStore();
+export const favoritesStore: Readonly<FavoritesStore> = new FavoritesStore();

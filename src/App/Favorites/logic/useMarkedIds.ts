@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export function useMarkedIds() {
+export const useMarkedIds = () => {
   const [ids, setIds] = useState<ReadonlySet<number>>(() => new Set());
 
   const toggle = (id: number) =>
@@ -19,4 +19,4 @@ export function useMarkedIds() {
   const clear = () => setIds(new Set());
 
   return { ids, toggle, clear };
-}
+};

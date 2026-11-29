@@ -1,23 +1,44 @@
-import type { ChangeEvent, FormEvent, KeyboardEvent } from "react";
+import type { ChangeEvent, FormEvent, KeyboardEvent, RefObject } from "react";
 import { useRef } from "react";
 
 import { useTranslation } from "react-i18next";
 
+import { api } from "~/App/logic/api";
 import { searchStore } from "~/App/logic/searchStore";
+import { serverStore } from "~/App/logic/serverStore";
 
 import { changeQuery } from "./tasks/changeQuery";
 import { searchShows } from "./tasks/searchShows";
 import { useDebouncedSearch } from "./useDebouncedSearch";
 
-export function usePresenter() {
+type SearchBarViewModel = {
+  inputRef: RefObject<HTMLInputElement | null>;
+  query: string;
+  hasQuery: boolean;
+  isLoading: boolean;
+  inputLabel: string;
+  placeholder: string;
+  loadingLabel: string;
+  clearLabel: string;
+  handleChange: (event: ChangeEvent<HTMLInputElement>) => void;
+  handleSubmit: (event: FormEvent) => void;
+  handleClear: () => void;
+  handleKeyDown: (event: KeyboardEvent) => void;
+};
+
+const deps = { search: searchStore, server: serverStore, api };
+
+export const usePresenter = (): SearchBarViewModel => {
   const { t } = useTranslation();
-  const debouncedSearch = useDebouncedSearch(searchShows);
+  const debouncedSearch = useDebouncedSearch((query: string) =>
+    searchShows(deps, query),
+  );
   const inputRef = useRef<HTMLInputElement>(null);
 
   const updateQuery = (value: string) => {
     const query = value.trim();
 
-    changeQuery(value);
+    changeQuery(deps, value);
 
     if (query) {
       debouncedSearch(query);
@@ -59,4 +80,4 @@ export function usePresenter() {
     handleClear,
     handleKeyDown,
   };
-}
+};

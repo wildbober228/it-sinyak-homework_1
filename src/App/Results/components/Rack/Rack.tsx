@@ -8,6 +8,6 @@ type RackProps = {
   children: ReactNode;
 };
 
-export const Rack = observer(function Rack(props: RackProps) {
-  return <div className={styles.rack}>{props.children}</div>;
+export const Rack = observer(({ children }: RackProps) => {
+  return <div className={styles.rack}>{children}</div>;
 });

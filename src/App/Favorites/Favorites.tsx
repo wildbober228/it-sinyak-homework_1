@@ -5,7 +5,7 @@ import { usePresenter } from "./logic/usePresenter";
 
 import styles from "./Favorites.module.css";
 
-export const Favorites = observer(function Favorites() {
+export const Favorites = observer(() => {
   const { rootRef, isOpen, label, count, toggle, markedIds, toggleMark } =
     usePresenter();
 

@@ -1,27 +1,41 @@
-import { fetchFavorites } from "~/App/logic/api";
-import { favoritesStore } from "~/App/logic/favoritesStore";
+import type { FavoritesList, FavoritesStatus, Show } from "~/App/types";
 
+import type { ConnectServerDeps } from "./connectServer";
 import { connectServer } from "./connectServer";
 
-export async function startSession() {
-  favoritesStore.setStatus("loading");
+type StartSessionDeps = ConnectServerDeps & {
+  favorites: {
+    setStatus(status: FavoritesStatus): void;
+    setShows(status: FavoritesStatus, shows: Show[]): void;
+  };
+  api: {
+    fetchFavorites(): Promise<FavoritesList>;
+  };
+};
 
-  const connection = await connectServer();
+export const startSession = async ({
+  favorites,
+  server,
+  api,
+}: StartSessionDeps) => {
+  favorites.setStatus("loading");
+
+  const connection = await connectServer({ server, api });
 
   if (connection.error) {
-    favoritesStore.setStatus("error");
+    favorites.setStatus("error");
 
     return connection;
   }
 
   try {
-    const { items } = await fetchFavorites();
-    favoritesStore.setShows("ready", items);
+    const { items } = await api.fetchFavorites();
+    favorites.setShows("ready", items);
 
     return { error: null };
   } catch (error) {
-    favoritesStore.setStatus("error");
+    favorites.setStatus("error");
 
     return { error };
   }
-}
+};

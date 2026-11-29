@@ -6,7 +6,7 @@ import { usePresenter } from "./logic/usePresenter";
 
 import styles from "./Pagination.module.css";
 
-export const Pagination = observer(function Pagination() {
+export const Pagination = observer(() => {
   const {
     label,
     shelfLabel,
@@ -23,7 +23,7 @@ export const Pagination = observer(function Pagination() {
   return (
     isVisible && (
       <nav className={styles.pagination} aria-label={label}>
-        <Button onClick={goPrev} disabled={isFirst} aria-label={prevLabel}>
+        <Button onClick={goPrev} disabled={isFirst} ariaLabel={prevLabel}>
           ◀◀
         </Button>
         <span className={styles.label}>{shelfLabel}</span>
@@ -40,7 +40,7 @@ export const Pagination = observer(function Pagination() {
             </button>
           ))}
         </span>
-        <Button onClick={goNext} disabled={isLast} aria-label={nextLabel}>
+        <Button onClick={goNext} disabled={isLast} ariaLabel={nextLabel}>
           ▶▶
         </Button>
       </nav>

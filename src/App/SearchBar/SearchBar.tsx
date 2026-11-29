@@ -4,7 +4,7 @@ import { usePresenter } from "./logic/usePresenter";
 
 import styles from "./SearchBar.module.css";
 
-export const SearchBar = observer(function SearchBar() {
+export const SearchBar = observer(() => {
   const {
     inputRef,
     query,
