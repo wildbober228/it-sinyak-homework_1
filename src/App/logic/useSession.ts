@@ -5,14 +5,20 @@ import { HEARTBEAT_INTERVAL_MS } from "~/App/constants";
 import { api } from "./api";
 import { favoritesStore } from "./favoritesStore";
 import { serverStore } from "./serverStore";
+import { sessionStore } from "./sessionStore";
 import { keepServerAwake } from "./tasks/keepServerAwake";
-import { startSession } from "./tasks/startSession";
+import { restoreSession } from "./tasks/restoreSession";
 
-const deps = { favorites: favoritesStore, server: serverStore, api };
+const deps = {
+  session: sessionStore,
+  favorites: favoritesStore,
+  server: serverStore,
+  api,
+};
 
 export const useSession = () => {
   useEffect(() => {
-    void startSession(deps);
+    void restoreSession(deps);
 
     const heartbeat = setInterval(
       () => keepServerAwake(deps),

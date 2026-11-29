@@ -27,7 +27,9 @@
   "errors": {
     "rateLimit": "Too many requests. Wait a couple of seconds and try again.",
     "server": "The rental server responded with error {{status}}.",
-    "network": "Couldn't reach the server. Check your internet connection."
+    "network": "Couldn't reach the server. Check your internet connection.",
+    "badRequest": "The server didn't understand the request.",
+    "unauthorized": "Please log in again."
   },
   "genreFilter": {
     "label": "Genres",
@@ -80,7 +82,8 @@
     "empty": "Nothing here yet. Tap ☆ on a tape to save it.",
     "add": "Add “{{title}}” to favorites",
     "remove": "Remove “{{title}}” from favorites",
-    "restore": "Put “{{title}}” back into favorites"
+    "restore": "Put “{{title}}” back into favorites",
+    "logInToAdd": "Log in to save “{{title}}”"
   },
   "toast": {
     "label": "Notifications",
@@ -88,7 +91,8 @@
     "removed": "“{{title}}” is no longer in your favorites",
     "removedMany_one": "Removed {{count}} tape from favorites",
     "removedMany_other": "Removed {{count}} tapes from favorites",
-    "failed": "Couldn't update favorites. Please try again."
+    "failed": "Couldn't update favorites. Please try again.",
+    "sessionExpired": "Your session ended — log in again, your favorites are kept"
   },
   "warmUp": {
     "title": "Warming up the VCR",

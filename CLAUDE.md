@@ -1,7 +1,7 @@
 # Homework 1
 
-React 19 + MobX + TypeScript + Vite, стили — CSS Modules, линтер и
-форматтер — Biome.
+React 19 + MobX + TypeScript + Vite, стили — CSS Modules, роутинг —
+react-router в hash-режиме, линтер и форматтер — Biome.
 
 ## Архитектура
 
@@ -21,6 +21,10 @@ Go-сервер лежит в `../Backend`, у него свои `CLAUDE.md` и 
 на Render (`.env.production`). Запуск бэка — `make run` в `../Backend` или
 конфигурация `api` из `.claude/launch.json`. Изменил контракт API — после
 правок должны проходить и проверки фронта, и `make check` бэка.
+
+Вход — по email через `/api/session`, токен лежит в `localStorage` и уходит
+в заголовке `Authorization`. Перезапуск бэка стирает сессии и избранное:
+после него фронт сам переходит в режим гостя, войти нужно заново.
 
 ## Навыки
 

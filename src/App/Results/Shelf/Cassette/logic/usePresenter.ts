@@ -1,14 +1,11 @@
 import { useTranslation } from "react-i18next";
 
-import { api } from "~/App/logic/api";
-import { favoritesStore } from "~/App/logic/favoritesStore";
-import { toastStore } from "~/App/logic/toastStore";
 import { HIT_RATING } from "~/App/Results/Shelf/Cassette/constants";
 import { padCatalogNumber } from "~/App/Results/Shelf/logic/utils";
 import type { Show } from "~/App/types";
 
-import { putFavorite } from "./api";
-import { toggleFavorite } from "./tasks/toggleFavorite";
+import type { FavoriteToggle } from "./useFavoriteToggle";
+import { useFavoriteToggle } from "./useFavoriteToggle";
 
 import styles from "~/App/Results/Shelf/Cassette/Cassette.module.css";
 
@@ -16,13 +13,6 @@ export type CassetteProps = {
   show: Show;
   isPulledOut: boolean;
   onPullOut: () => void;
-};
-
-type FavoriteToggle = {
-  isActive: boolean;
-  isBusy: boolean;
-  label: string;
-  toggle: () => void;
 };
 
 type CassetteViewModel = {
@@ -36,13 +26,6 @@ type CassetteViewModel = {
   isPressed: boolean;
   pullOut: () => void;
   favorite: FavoriteToggle;
-};
-
-const deps = {
-  favorites: favoritesStore,
-  toasts: toastStore,
-  api,
-  putFavorite,
 };
 
 const tones = [
@@ -62,11 +45,7 @@ export const usePresenter = ({
 }: CassetteProps): CassetteViewModel => {
   const { t } = useTranslation();
   const isHit = Number(show.rating) >= HIT_RATING;
-  const isFavorite = favoritesStore.ids.has(show.id);
-
-  const favoriteLabel = isFavorite
-    ? t("favorites.remove", { title: show.name })
-    : t("favorites.add", { title: show.name });
+  const favorite = useFavoriteToggle(show);
 
   return {
     className: `${styles.cassette} ${tones[show.id % tones.length]}`,
@@ -80,11 +59,6 @@ export const usePresenter = ({
     coverHitLabel: isHit ? t("shelf.coverHit") : null,
     isPressed: isPulledOut,
     pullOut: onPullOut,
-    favorite: {
-      isActive: isFavorite,
-      isBusy: favoritesStore.pendingIds.has(show.id),
-      label: favoriteLabel,
-      toggle: () => toggleFavorite(deps, show),
-    },
+    favorite,
   };
 };

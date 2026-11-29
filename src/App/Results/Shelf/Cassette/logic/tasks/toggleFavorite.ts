@@ -1,8 +1,14 @@
-import type { ShowToastDeps } from "~/App/logic/tasks/showToast";
+import type { ExpireSessionDeps } from "~/App/logic/tasks/expireSession";
+import { expireSession } from "~/App/logic/tasks/expireSession";
 import { showToast } from "~/App/logic/tasks/showToast";
-import type { FavoritesList, FavoritesStatus, Show } from "~/App/types";
+import type {
+  FavoritesList,
+  FavoritesStatus,
+  RequestError,
+  Show,
+} from "~/App/types";
 
-type ToggleFavoriteDeps = ShowToastDeps & {
+type ToggleFavoriteDeps = ExpireSessionDeps & {
   favorites: {
     readonly ids: ReadonlySet<number>;
     readonly pendingIds: ReadonlySet<number>;
@@ -12,12 +18,13 @@ type ToggleFavoriteDeps = ShowToastDeps & {
   };
   api: {
     deleteFavorites(ids: number[]): Promise<FavoritesList>;
+    toRequestError(error: unknown): RequestError;
   };
   putFavorite(id: number): Promise<FavoritesList>;
 };
 
 export const toggleFavorite = async (
-  { favorites, toasts, api, putFavorite }: ToggleFavoriteDeps,
+  { session, favorites, toasts, api, putFavorite }: ToggleFavoriteDeps,
   show: Show,
 ) => {
   if (favorites.pendingIds.has(show.id)) return { error: null };
@@ -42,7 +49,11 @@ export const toggleFavorite = async (
 
     return { error: null };
   } catch (error) {
-    showToast({ toasts }, { kind: "failed" });
+    if (api.toRequestError(error).code === "unauthorized") {
+      expireSession({ session, favorites, toasts });
+    } else {
+      showToast({ toasts }, { kind: "failed" });
+    }
 
     return { error };
   } finally {

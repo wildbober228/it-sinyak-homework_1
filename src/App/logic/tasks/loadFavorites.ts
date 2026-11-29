@@ -3,7 +3,7 @@ import type { FavoritesList, FavoritesStatus, Show } from "~/App/types";
 import type { ConnectServerDeps } from "./connectServer";
 import { connectServer } from "./connectServer";
 
-type StartSessionDeps = ConnectServerDeps & {
+export type LoadFavoritesDeps = ConnectServerDeps & {
   favorites: {
     setStatus(status: FavoritesStatus): void;
     setShows(status: FavoritesStatus, shows: Show[]): void;
@@ -13,11 +13,11 @@ type StartSessionDeps = ConnectServerDeps & {
   };
 };
 
-export const startSession = async ({
+export const loadFavorites = async ({
   favorites,
   server,
   api,
-}: StartSessionDeps) => {
+}: LoadFavoritesDeps) => {
   favorites.setStatus("loading");
 
   const connection = await connectServer({ server, api });

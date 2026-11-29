@@ -14,5 +14,7 @@ export const useToastText = (toast: ToastEntry) => {
       return t("toast.removedMany", { count: toast.count });
     case "failed":
       return t("toast.failed");
+    case "sessionExpired":
+      return t("toast.sessionExpired");
   }
 };

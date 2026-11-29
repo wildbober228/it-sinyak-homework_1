@@ -1,5 +1,6 @@
 import "i18next";
 
+import type auth from "~/locales/ru/auth.json";
 import type translation from "~/locales/ru/translation.json";
 
 declare module "i18next" {
@@ -8,6 +9,7 @@ declare module "i18next" {
     resources: {
       translation: typeof translation;
       genres: Record<string, string>;
+      auth: typeof auth;
     };
   }
 }

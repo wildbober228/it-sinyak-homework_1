@@ -1,0 +1,48 @@
+.account {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.email {
+  max-width: 180px;
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-family: var(--font-osd);
+  font-size: 0.9375rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.action {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 12px;
+  border: 2px solid var(--color-plastic-edge);
+  border-radius: var(--radius-sm);
+  background: var(--color-plastic);
+  box-shadow: inset 0 2px 6px rgb(0 0 0 / 0.6);
+  color: var(--color-neon-cyan);
+  font-family: var(--font-osd);
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color var(--duration) ease;
+}
+
+.action:hover {
+  border-color: var(--color-neon-cyan);
+}
+
+.action:focus-visible {
+  outline: 2px solid var(--color-neon-cyan);
+  outline-offset: 2px;
+}
+
+@media (max-width: 520px) {
+  .email {
+    max-width: 110px;
+  }
+}

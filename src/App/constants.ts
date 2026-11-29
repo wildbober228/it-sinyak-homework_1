@@ -2,9 +2,12 @@ import type { ShowsResult } from "~/App/types";
 
 export const API_URL = import.meta.env.VITE_API_URL;
 
-export const CLIENT_ID_HEADER = "X-Client-Id";
+export const TOKEN_STORAGE_KEY = "videoprokat:token:v1";
 
-export const CLIENT_ID_STORAGE_KEY = "videoprokat:clientId:v1";
+export const ROUTES = {
+  home: "/",
+  login: "/login",
+} as const;
 
 export const EMPTY_RESULT: ShowsResult = {
   items: [],

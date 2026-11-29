@@ -71,7 +71,8 @@
                       "react/**",
                       "react-dom",
                       "react-dom/**",
-                      "mobx-react-lite"
+                      "mobx-react-lite",
+                      "react-router"
                     ],
                     "message": "Таски не зависят от React (ARCHITECTURE.md, «Таски»)."
                   },

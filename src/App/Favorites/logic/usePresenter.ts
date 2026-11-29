@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 
 import { api } from "~/App/logic/api";
 import { favoritesStore } from "~/App/logic/favoritesStore";
+import { sessionStore } from "~/App/logic/sessionStore";
 import { toastStore } from "~/App/logic/toastStore";
 
 import { removeFavorites } from "./tasks/removeFavorites";
@@ -12,6 +13,7 @@ import { useDismiss } from "./useDismiss";
 import { useMarkedIds } from "./useMarkedIds";
 
 type FavoritesViewModel = {
+  isVisible: boolean;
   rootRef: RefObject<HTMLDivElement | null>;
   isOpen: boolean;
   label: string;
@@ -21,7 +23,12 @@ type FavoritesViewModel = {
   toggleMark: (id: number) => void;
 };
 
-const deps = { favorites: favoritesStore, toasts: toastStore, api };
+const deps = {
+  session: sessionStore,
+  favorites: favoritesStore,
+  toasts: toastStore,
+  api,
+};
 
 export const usePresenter = (): FavoritesViewModel => {
   const { t } = useTranslation();
@@ -44,6 +51,7 @@ export const usePresenter = (): FavoritesViewModel => {
   useDismiss(rootRef, isOpen, close);
 
   return {
+    isVisible: sessionStore.status !== "guest",
     rootRef,
     isOpen,
     label,

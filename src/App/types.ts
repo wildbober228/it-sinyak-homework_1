@@ -8,7 +8,7 @@ export type SearchStatus =
 export type RequestStatus = "loading" | "updating";
 
 export type RequestError = {
-  code: "rateLimit" | "server" | "network";
+  code: "badRequest" | "unauthorized" | "rateLimit" | "server" | "network";
   status: number | null;
 };
 
@@ -54,12 +54,19 @@ export type FavoritesList = {
 
 export type FavoritesStatus = "idle" | "loading" | "ready" | "error";
 
+export type SessionStatus = "unknown" | "guest" | "user";
+
+export type User = {
+  email: string;
+};
+
 export type ServerStatus = "idle" | "connecting" | "waking" | "ready" | "down";
 
 export type ToastMessage =
   | { kind: "added" | "removed"; title: string }
   | { kind: "removedMany"; count: number }
-  | { kind: "failed" };
+  | { kind: "failed" }
+  | { kind: "sessionExpired" };
 
 export type ToastEntry = ToastMessage & {
   id: number;

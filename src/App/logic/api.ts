@@ -1,16 +1,13 @@
-import {
-  API_URL,
-  CLIENT_ID_HEADER,
-  PING_RETRY_DELAY_MS,
-} from "~/App/constants";
+import { API_URL, PING_RETRY_DELAY_MS } from "~/App/constants";
 import type {
   FavoritesList,
   RequestError,
   ShowsQuery,
   ShowsResult,
+  User,
 } from "~/App/types";
 
-import { readClientId } from "./utils";
+import { clearToken, readToken } from "./utils";
 
 class HttpError extends Error {
   status: number;
@@ -21,7 +18,38 @@ class HttpError extends Error {
   }
 }
 
-const clientId = readClientId();
+const ERROR_CODES: Partial<Record<number, RequestError["code"]>> = {
+  400: "badRequest",
+  401: "unauthorized",
+  429: "rateLimit",
+};
+
+export const withToken = (init: RequestInit = {}): RequestInit => {
+  const token = readToken();
+
+  if (!token) return init;
+
+  return { ...init, headers: { Authorization: `Bearer ${token}` } };
+};
+
+export const send = async (path: string, init?: RequestInit) => {
+  const response = await fetch(`${API_URL}${path}`, init);
+
+  if (response.status === 401) clearToken();
+
+  if (!response.ok) throw new HttpError(response.status);
+
+  return response;
+};
+
+export const request = async <T>(
+  path: string,
+  init?: RequestInit,
+): Promise<T> => {
+  const response = await send(path, init);
+
+  return response.json();
+};
 
 const fetchShows = (
   { query, genre, page }: ShowsQuery,
@@ -34,16 +62,11 @@ const fetchShows = (
   return request<ShowsResult>(`/api/shows?${params}`, { signal });
 };
 
-export const favoritesRequest = (path: string, method = "GET") => {
-  return request<FavoritesList>(path, {
-    method,
-    headers: { [CLIENT_ID_HEADER]: clientId },
-  });
-};
+export const favoritesRequest = (path: string, method = "GET") =>
+  request<FavoritesList>(path, withToken({ method }));
 
-const pingServer = (signal?: AbortSignal) => {
-  return request<unknown>("/api/health", { signal });
-};
+const pingServer = (signal?: AbortSignal) =>
+  request<unknown>("/api/health", { signal });
 
 const waitForServer = async (timeout: number) => {
   const deadline = Date.now() + timeout;
@@ -61,25 +84,20 @@ const waitForServer = async (timeout: number) => {
   }
 };
 
-const toRequestError = (error: unknown): RequestError => {
-  if (error instanceof HttpError) {
-    return {
-      code: error.status === 429 ? "rateLimit" : "server",
-      status: error.status,
-    };
-  }
+const fetchSession = async (): Promise<User | null> => {
+  try {
+    return await request<User>("/api/session", withToken());
+  } catch (error) {
+    if (error instanceof HttpError && error.status === 401) return null;
 
-  return { code: "network", status: null };
+    throw error;
+  }
 };
 
-const request = async <T>(path: string, init: RequestInit): Promise<T> => {
-  const response = await fetch(`${API_URL}${path}`, init);
+const toRequestError = (error: unknown): RequestError => {
+  if (!(error instanceof HttpError)) return { code: "network", status: null };
 
-  if (!response.ok) {
-    throw new HttpError(response.status);
-  }
-
-  return response.json();
+  return { code: ERROR_CODES[error.status] ?? "server", status: error.status };
 };
 
 export const api = {
@@ -89,5 +107,7 @@ export const api = {
     favoritesRequest(`/api/favorites?ids=${ids.join(",")}`, "DELETE"),
   pingServer,
   waitForServer,
+  hasSavedSession: () => readToken() !== null,
+  fetchSession,
   toRequestError,
 };
