@@ -1,4 +1,4 @@
-import type { ChangeEvent, FormEvent } from "react";
+import type { ChangeEvent, SubmitEvent } from "react";
 import { useState } from "react";
 
 import { useTranslation } from "react-i18next";
@@ -10,7 +10,6 @@ import { serverStore } from "~/App/logic/serverStore";
 import { sessionStore } from "~/App/logic/sessionStore";
 import type { RequestError } from "~/App/types";
 
-import { createSession } from "./api";
 import { logIn } from "./tasks/logIn";
 import { useErrorText } from "./useErrorText";
 
@@ -27,7 +26,7 @@ type LoginViewModel = {
   error: string | null;
   backLabel: string;
   handleChange: (event: ChangeEvent<HTMLInputElement>) => void;
-  handleSubmit: (event: FormEvent) => void;
+  handleSubmit: (event: SubmitEvent<HTMLFormElement>) => void;
 };
 
 const deps = {
@@ -35,7 +34,6 @@ const deps = {
   favorites: favoritesStore,
   server: serverStore,
   api,
-  createSession,
 };
 
 export const usePresenter = (): LoginViewModel => {
@@ -60,7 +58,7 @@ export const usePresenter = (): LoginViewModel => {
     setError(null);
   };
 
-  const handleSubmit = (event: FormEvent) => {
+  const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     void submit();
   };

@@ -3,7 +3,7 @@ import { basename, dirname, join, resolve } from "node:path";
 
 import { isTask } from "./feature-layout.mjs";
 
-const NON_UI_MODULE = /^(\w+Store|api|types|utils|constants)\.ts$/;
+const NON_UI_MODULE = /^(\w+Store|api|http|types|utils|constants)\.ts$/;
 const EXPORT_DECLARATION =
   /^export\s+(?:async\s+)?(?:const|let|function|class|type|interface|enum)\s+([\w$]+)/gm;
 const NAMED_IMPORT =

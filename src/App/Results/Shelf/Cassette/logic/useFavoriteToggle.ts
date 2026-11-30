@@ -8,7 +8,6 @@ import { sessionStore } from "~/App/logic/sessionStore";
 import { toastStore } from "~/App/logic/toastStore";
 import type { Show } from "~/App/types";
 
-import { putFavorite } from "./api";
 import { toggleFavorite } from "./tasks/toggleFavorite";
 
 export type FavoriteToggle = {
@@ -23,7 +22,6 @@ const deps = {
   favorites: favoritesStore,
   toasts: toastStore,
   api,
-  putFavorite,
 };
 
 export const useFavoriteToggle = (show: Show): FavoriteToggle => {

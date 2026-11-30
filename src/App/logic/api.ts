@@ -1,69 +1,20 @@
-import { API_URL, PING_RETRY_DELAY_MS } from "~/App/constants";
-import type {
-  FavoritesList,
-  RequestError,
-  ShowsQuery,
-  ShowsResult,
-  User,
-} from "~/App/types";
+import { PING_RETRY_DELAY_MS } from "~/App/constants";
+import type { FavoritesList, ShowsQuery, ShowsResult, User } from "~/App/types";
 
-import { clearToken, readToken } from "./utils";
+import {
+  clearToken,
+  isUnauthorized,
+  readToken,
+  request,
+  saveToken,
+  send,
+  toRequestError,
+  withToken,
+} from "./http";
 
-class HttpError extends Error {
-  status: number;
-
-  constructor(status: number) {
-    super(`HTTP ${status}`);
-    this.status = status;
-  }
-}
-
-const ERROR_CODES: Partial<Record<number, RequestError["code"]>> = {
-  400: "badRequest",
-  401: "unauthorized",
-  429: "rateLimit",
+type Session = User & {
+  token: string;
 };
-
-export const withToken = (init: RequestInit = {}): RequestInit => {
-  const token = readToken();
-
-  if (!token) return init;
-
-  return { ...init, headers: { Authorization: `Bearer ${token}` } };
-};
-
-export const send = async (path: string, init?: RequestInit) => {
-  const response = await fetch(`${API_URL}${path}`, init);
-
-  if (response.status === 401) clearToken();
-
-  if (!response.ok) throw new HttpError(response.status);
-
-  return response;
-};
-
-export const request = async <T>(
-  path: string,
-  init?: RequestInit,
-): Promise<T> => {
-  const response = await send(path, init);
-
-  return response.json();
-};
-
-const fetchShows = (
-  { query, genre, page }: ShowsQuery,
-  signal: AbortSignal,
-) => {
-  const params = new URLSearchParams({ q: query, page: String(page) });
-
-  if (genre) params.set("genre", genre);
-
-  return request<ShowsResult>(`/api/shows?${params}`, { signal });
-};
-
-export const favoritesRequest = (path: string, method = "GET") =>
-  request<FavoritesList>(path, withToken({ method }));
 
 const pingServer = (signal?: AbortSignal) =>
   request<unknown>("/api/health", { signal });
@@ -84,30 +35,56 @@ const waitForServer = async (timeout: number) => {
   }
 };
 
+const fetchShows = (
+  { query, genre, page }: ShowsQuery,
+  signal: AbortSignal,
+) => {
+  const params = new URLSearchParams({ q: query, page: String(page) });
+
+  if (genre) params.set("genre", genre);
+
+  return request<ShowsResult>(`/api/shows?${params}`, { signal });
+};
+
+const createSession = async (email: string): Promise<User> => {
+  const { token, ...user } = await request<Session>("/api/session", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ email }),
+  });
+
+  saveToken(token);
+
+  return user;
+};
+
 const fetchSession = async (): Promise<User | null> => {
   try {
     return await request<User>("/api/session", withToken());
   } catch (error) {
-    if (error instanceof HttpError && error.status === 401) return null;
+    if (isUnauthorized(error)) return null;
 
     throw error;
   }
 };
 
-const toRequestError = (error: unknown): RequestError => {
-  if (!(error instanceof HttpError)) return { code: "network", status: null };
+const deleteSession = () =>
+  send("/api/session", withToken({ method: "DELETE" })).finally(clearToken);
 
-  return { code: ERROR_CODES[error.status] ?? "server", status: error.status };
-};
+const favoritesRequest = (path: string, method = "GET") =>
+  request<FavoritesList>(path, withToken({ method }));
 
 export const api = {
-  fetchShows,
-  fetchFavorites: () => favoritesRequest("/api/favorites"),
-  deleteFavorites: (ids: number[]) =>
-    favoritesRequest(`/api/favorites?ids=${ids.join(",")}`, "DELETE"),
   pingServer,
   waitForServer,
+  fetchShows,
   hasSavedSession: () => readToken() !== null,
+  createSession,
   fetchSession,
+  deleteSession,
+  fetchFavorites: () => favoritesRequest("/api/favorites"),
+  putFavorite: (id: number) => favoritesRequest(`/api/favorites/${id}`, "PUT"),
+  deleteFavorites: (ids: number[]) =>
+    favoritesRequest(`/api/favorites?ids=${ids.join(",")}`, "DELETE"),
   toRequestError,
 };

@@ -8,13 +8,13 @@ type LogInDeps = LoadFavoritesDeps & {
     setSession(status: SessionStatus, email: string): void;
   };
   api: {
+    createSession(email: string): Promise<User>;
     toRequestError(error: unknown): RequestError;
   };
-  createSession(email: string): Promise<User>;
 };
 
 export const logIn = async (
-  { session, favorites, server, api, createSession }: LogInDeps,
+  { session, favorites, server, api }: LogInDeps,
   email: string,
 ): Promise<{ error: RequestError | null }> => {
   const connection = await connectServer({ server, api });
@@ -22,7 +22,7 @@ export const logIn = async (
   if (connection.error) return { error: api.toRequestError(connection.error) };
 
   try {
-    const user = await createSession(email);
+    const user = await api.createSession(email);
 
     session.setSession("user", user.email);
     void loadFavorites({ favorites, server, api });

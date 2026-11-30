@@ -7,6 +7,7 @@ const IMPORT_SPECIFIER = /(?:from|import)\s*["']([^"']+)["']/g;
 const LOGIC_SEGMENT = `${sep}logic${sep}`;
 const IMPLEMENTATION = /^(\w+Store|api)$/;
 const HOOK = /^use\w+$/;
+const TRANSPORT = "http";
 
 const isInside = (dir, root) => dir === root || dir.startsWith(`${root}${sep}`);
 
@@ -36,6 +37,10 @@ const findProblem = (srcDir, importer, target) => {
 
   if (!isInside(importerDir, owner)) {
     return `logic/ фичи ${relative(srcDir, owner) || "src"} приватна, импорт снаружи`;
+  }
+
+  if (name === TRANSPORT && basename(importer) !== "api.ts") {
+    return "транспорт http.ts импортирует только api.ts, остальные зовут api";
   }
 
   if (IMPLEMENTATION.test(name) && !canAssemble(importer)) {

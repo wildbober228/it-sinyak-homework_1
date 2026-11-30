@@ -38,7 +38,8 @@ src/
     logic/                  ← весь остальной .ts фичи, приватная часть
       usePresenter.ts
       chatStore.ts          ← стор: экземпляр Readonly<ChatStore>
-      api.ts                ← запросы к нашему бэкенду
+      api.ts                ← все запросы к нашему бэкенду, как в таблице API
+      http.ts               ← транспорт: fetch, токен, коды ошибок
       tasks/
         loadHistory.ts      ← нужна MessageList и InputBox → лежит в App
     components/             ← переиспользуемые внутри App
@@ -55,7 +56,6 @@ src/
       logic/
         usePresenter.ts     ← InputBoxProps, InputBoxViewModel и презентер
         useSmileInsert.ts   ← доп. хук, его импортирует только usePresenter
-        api.ts              ← локальный запрос, его подставляет презентер
         tasks/
           sendMessage.ts    ← SendMessageDeps и таска, нужна только InputBox
       SmilePicker/          ← нужен только InputBox
@@ -133,8 +133,8 @@ View ─► Presenter ─► Task ─► LoadShowsDeps   (тип в файле �
 - **Таска объявляет, что ей нужно**, типом `deps` в своём файле — ровно те
   поля и методы, которые трогает. Вызывает другую таску — её тип расширяет
   тип вызываемой: `SearchShowsDeps = LoadShowsDeps & { ... }`.
-- **Реализации** — сторы и `api` в `App/logic/`, локальная `putFavorite` в
-  `Cassette/logic/api.ts` — о тасках не знают и их типы не импортируют.
+- **Реализации** — сторы и `api` в `App/logic/` — о тасках не знают и их
+  типы не импортируют.
 - **Презентер собирает** объект `deps` из реализаций и передаёт таскам первым
   аргументом. Не хватает поля или метода — ошибка TypeScript.
 - Никто не собирает зависимости за другую фичу: `App` не знает, что нужно
@@ -165,10 +165,10 @@ type SearchShowsDeps = LoadShowsDeps & {
 
 ```ts
 const deps = {
+  session: sessionStore,
   favorites: favoritesStore,
   toasts: toastStore,
   api,
-  putFavorite,
 };
 ```
 
@@ -403,6 +403,15 @@ return {
   другие реализации. Таски получают их в `deps`, View — через презентер.
   Типы тасок реализации не импортируют: подходят под них по форме, а
   проверяет это TypeScript в презентере.
+- **`App/logic/api.ts` — единственный адаптер нашего сервера.** Все запросы
+  лежат в нём одним объектом `api`, в порядке таблицы API бэкенда, даже если
+  запрос нужен одной фиче (`putFavorite` — только `Cassette`). Это осознанное
+  исключение из размещения по использованию: адаптер группируется по серверу,
+  которому он отвечает, а не по потребителям; контракты — типы `deps` — всё так
+  же лежат у тасок. Меняется контракт бэка — правится один файл.
+- **`App/logic/http.ts` — транспорт** под `api.ts`: `fetch`, токен в
+  `localStorage`, заголовок `Authorization`, перевод ответа в коды ошибок. Его
+  импортирует только `api.ts`, остальные зовут `api`.
 - Модуль создаётся рядом с первым местом использования и поднимается выше,
   только когда понадобился в другой ветке. Если использования из ветки ушли —
   опускается обратно. Экспорт, который никто не импортирует, не экспортируется.
@@ -423,6 +432,7 @@ return {
 | `X/components/*`, `X/types.ts`, `X/constants.ts`        | любой файл в поддереве `X`                              |
 | Таски и `utils.ts` из `X/logic/`                        | любой файл в поддереве `X`                              |
 | Сторы и `api.ts` из `X/logic/`                          | презентеры и их хуки в поддереве `X`, другие реализации |
+| `App/logic/http.ts`                                     | только `api.ts`                                         |
 
 Всё из `X/logic/` закрыто для файлов вне папки `X`, в том числе для
 `main.tsx`.
@@ -438,8 +448,10 @@ return {
   Стор приходит в `deps`.
 - ❌ `main.tsx` → `App/logic/chatStore`: `main.tsx` снаружи `App`, а
   `logic/` приватна.
-- ✅ `InputBox/logic/usePresenter` → `InputBox/logic/api`: локальная
-  реализация, презентер подставляет её в `deps` таски `sendMessage`.
+- ❌ `InputBox/logic/api.ts`: запрос к серверу лежит в `App/logic/api.ts`,
+  даже если он нужен одной фиче.
+- ❌ `InputBox/logic/usePresenter` → `App/logic/http`: транспорт — деталь
+  `api.ts`, презентер берёт `api`.
 - ❌ `MessageList` → `InputBox/SmilePicker`: чужая ветка. Нужен обоим —
   переносим в `App/components/`.
 - ❌ `MessageList` → `InputBox/logic/tasks/sendMessage`: таска чужой ветки.
@@ -568,18 +580,18 @@ export const usePresenter = (): SearchBarViewModel => {
 
 ## 8. Именование
 
-| Что               | Пример                                                          |
-| ----------------- | --------------------------------------------------------------- |
-| Папка и View      | `InputBox/InputBox.tsx`                                         |
-| Стили             | `InputBox.module.css`                                           |
-| Типы фичи         | `InputBoxProps`, `InputBoxViewModel` в `logic/usePresenter.ts`  |
-| Презентер         | `logic/usePresenter.ts` (всегда это имя)                        |
-| Доп. хуки         | `logic/useSmileInsert.ts`                                       |
-| Таска             | `logic/tasks/sendMessage.ts`: глагол, файл = имя функции        |
-| Стор              | класс `ChatStore`, экземпляр `chatStore` в `logic/chatStore.ts` |
-| Запросы           | объект `api` в `logic/api.ts`                                   |
-| Зависимости таски | `SendMessageDeps` в `logic/tasks/sendMessage.ts`                |
-| Не-UI модули      | `types.ts`, `constants.ts` в корне; `logic/utils.ts`            |
+| Что               | Пример                                                             |
+| ----------------- | ------------------------------------------------------------------ |
+| Папка и View      | `InputBox/InputBox.tsx`                                            |
+| Стили             | `InputBox.module.css`                                              |
+| Типы фичи         | `InputBoxProps`, `InputBoxViewModel` в `logic/usePresenter.ts`     |
+| Презентер         | `logic/usePresenter.ts` (всегда это имя)                           |
+| Доп. хуки         | `logic/useSmileInsert.ts`                                          |
+| Таска             | `logic/tasks/sendMessage.ts`: глагол, файл = имя функции           |
+| Стор              | класс `ChatStore`, экземпляр `chatStore` в `logic/chatStore.ts`    |
+| Запросы           | объект `api` в `App/logic/api.ts`, транспорт — `App/logic/http.ts` |
+| Зависимости таски | `SendMessageDeps` в `logic/tasks/sendMessage.ts`                   |
+| Не-UI модули      | `types.ts`, `constants.ts` в корне; `logic/utils.ts`               |
 
 ## 9. Тексты и переводы
 
@@ -644,9 +656,9 @@ export const usePresenter = (): SearchBarViewModel => {
   сервер, чтобы он не уснул.
 - **Вход — на сервере.** `POST /api/session` проверяет email и выдаёт токен.
   Фронт хранит его в `localStorage` и прикладывает к запросам сессии и
-  избранного (`Authorization: Bearer`). Токен — деталь `api.ts` (`withToken`,
-  `send`): таски и сторы его не видят, им доступны `api.hasSavedSession()` и
-  `api.fetchSession()`.
+  избранного (`Authorization: Bearer`). Токен — деталь транспорта `http.ts`:
+  таски и сторы его не видят, им доступны `api.hasSavedSession()`,
+  `api.createSession()`, `api.fetchSession()` и `api.deleteSession()`.
 - **Гость и пользователь.** `sessionStore.status`: `unknown` (сессию ещё
   проверяем), `guest`, `user`. Гость ищет и смотрит, меню избранного не
   видит, звёздочка у кассеты ведёт на вход. Избранное принадлежит
@@ -654,7 +666,7 @@ export const usePresenter = (): SearchBarViewModel => {
 - **Сессия может пропасть:** сон или деплой Render стирают память сервера.
   На старте `restoreSession` со старым токеном получает `401` и переводит в
   гостя; посреди работы `401` в тасках избранного вызывает `expireSession` —
-  тост и режим гостя. Токен на `401` удаляет `api.ts`.
+  тост и режим гостя. Токен на `401` удаляет `http.ts`.
 - **Выход** — исключение из «стор меняется ответом сервера»: `logOut`
   переводит в гостя и при ошибке запроса, потому что токен удалён в любом
   случае.

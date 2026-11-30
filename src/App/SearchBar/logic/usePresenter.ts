@@ -1,4 +1,4 @@
-import type { ChangeEvent, FormEvent, KeyboardEvent, RefObject } from "react";
+import type { ChangeEvent, KeyboardEvent, RefObject, SubmitEvent } from "react";
 import { useRef } from "react";
 
 import { useTranslation } from "react-i18next";
@@ -21,7 +21,7 @@ type SearchBarViewModel = {
   loadingLabel: string;
   clearLabel: string;
   handleChange: (event: ChangeEvent<HTMLInputElement>) => void;
-  handleSubmit: (event: FormEvent) => void;
+  handleSubmit: (event: SubmitEvent<HTMLFormElement>) => void;
   handleClear: () => void;
   handleKeyDown: (event: KeyboardEvent) => void;
 };
@@ -51,7 +51,7 @@ export const usePresenter = (): SearchBarViewModel => {
     updateQuery(event.target.value);
   };
 
-  const handleSubmit = (event: FormEvent) => {
+  const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     debouncedSearch.flush();
   };

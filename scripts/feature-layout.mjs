@@ -2,7 +2,7 @@ import { readdirSync } from "node:fs";
 import { basename, dirname, join, relative } from "node:path";
 
 const ROOT_MODULE = /^(types|constants)\.ts$/;
-const LOGIC_ONLY_MODULE = /^(use\w+|\w+Store|api|utils)\.ts$/;
+const LOGIC_ONLY_MODULE = /^(use\w+|\w+Store|api|http|utils)\.ts$/;
 
 const isTasksDir = (dir) =>
   basename(dir) === "tasks" && basename(dirname(dir)) === "logic";

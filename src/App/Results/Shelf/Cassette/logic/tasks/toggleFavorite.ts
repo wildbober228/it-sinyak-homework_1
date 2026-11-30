@@ -17,14 +17,14 @@ type ToggleFavoriteDeps = ExpireSessionDeps & {
     setShows(status: FavoritesStatus, shows: Show[]): void;
   };
   api: {
+    putFavorite(id: number): Promise<FavoritesList>;
     deleteFavorites(ids: number[]): Promise<FavoritesList>;
     toRequestError(error: unknown): RequestError;
   };
-  putFavorite(id: number): Promise<FavoritesList>;
 };
 
 export const toggleFavorite = async (
-  { session, favorites, toasts, api, putFavorite }: ToggleFavoriteDeps,
+  { session, favorites, toasts, api }: ToggleFavoriteDeps,
   show: Show,
 ) => {
   if (favorites.pendingIds.has(show.id)) return { error: null };
@@ -36,7 +36,7 @@ export const toggleFavorite = async (
   try {
     const { items } = isFavorite
       ? await api.deleteFavorites([show.id])
-      : await putFavorite(show.id);
+      : await api.putFavorite(show.id);
 
     favorites.setShows("ready", items);
     showToast(

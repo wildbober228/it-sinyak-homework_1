@@ -1,10 +1,10 @@
 import { useTranslation } from "react-i18next";
 
 import { ROUTES } from "~/App/constants";
+import { api } from "~/App/logic/api";
 import { favoritesStore } from "~/App/logic/favoritesStore";
 import { sessionStore } from "~/App/logic/sessionStore";
 
-import { deleteSession } from "./api";
 import { logOut } from "./tasks/logOut";
 
 type AccountViewModel = {
@@ -21,7 +21,7 @@ type AccountViewModel = {
 const deps = {
   session: sessionStore,
   favorites: favoritesStore,
-  deleteSession,
+  api,
 };
 
 export const usePresenter = (): AccountViewModel => {

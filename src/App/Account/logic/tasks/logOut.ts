@@ -7,16 +7,14 @@ type LogOutDeps = {
   favorites: {
     setShows(status: FavoritesStatus, shows: Show[]): void;
   };
-  deleteSession(): Promise<unknown>;
+  api: {
+    deleteSession(): Promise<unknown>;
+  };
 };
 
-export const logOut = async ({
-  session,
-  favorites,
-  deleteSession,
-}: LogOutDeps) => {
+export const logOut = async ({ session, favorites, api }: LogOutDeps) => {
   try {
-    await deleteSession();
+    await api.deleteSession();
 
     return { error: null };
   } catch (error) {
