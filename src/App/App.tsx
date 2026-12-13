@@ -1,7 +1,9 @@
-import { observer } from "mobx-react-lite";
-import { Navigate, Route, Routes } from "react-router";
+import { Redirect, Route, Routes } from "~/libs/router/router";
+import { observer } from "~/libs/state/state";
 
 import { Account } from "./Account/Account";
+import { Analytics } from "./Analytics/Analytics";
+import { AnalyticsLink } from "./AnalyticsLink/AnalyticsLink";
 import { Favorites } from "./Favorites/Favorites";
 import { LanguageSwitch } from "./LanguageSwitch/LanguageSwitch";
 import { Login } from "./Login/Login";
@@ -18,6 +20,7 @@ export const App = observer(() => {
     className,
     homePath,
     loginPath,
+    analyticsRoute,
     eyebrow,
     sign,
     tagline,
@@ -27,6 +30,7 @@ export const App = observer(() => {
   return (
     <main className={className}>
       <div className={styles.toolbar}>
+        <AnalyticsLink />
         <Favorites />
         <Account />
         <LanguageSwitch />
@@ -50,7 +54,8 @@ export const App = observer(() => {
           }
         />
         <Route path={loginPath} element={<Login />} />
-        <Route path="*" element={<Navigate to={homePath} replace />} />
+        <Route path={analyticsRoute} element={<Analytics />} />
+        <Route path="*" element={<Redirect to={homePath} />} />
       </Routes>
       <Toaster />
     </main>

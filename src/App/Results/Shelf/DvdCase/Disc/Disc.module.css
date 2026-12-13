@@ -1,0 +1,51 @@
+.disc {
+  position: absolute;
+  top: 10px;
+  left: 6%;
+  width: 88%;
+  aspect-ratio: 1;
+  transition: transform 520ms var(--ease-out);
+}
+
+.disc::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle,
+      transparent 0 9%,
+      rgb(255 255 255 / 0.7) 9% 10.5%,
+      var(--tone) 10.5% 24%,
+      rgb(0 0 0 / 0.3) 24% 25%,
+      transparent 25%
+    ),
+    conic-gradient(
+      #e6e9ef,
+      #a9b8ff,
+      #f6b8ff,
+      #b6fff0,
+      #fff2a8,
+      #ffc2c2,
+      #e6e9ef
+    );
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.45),
+    0 8px 16px -8px rgb(0 0 0 / 0.9);
+  mask: radial-gradient(circle, transparent 0 8%, #000 8.5%);
+}
+
+[aria-pressed="true"] > .disc {
+  transform: translateY(-42%);
+}
+
+[aria-pressed="true"] > .disc::before {
+  animation: spin 3.2s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}

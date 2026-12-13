@@ -1,10 +1,10 @@
-import i18n from "i18next";
-import { initReactI18next } from "react-i18next";
-
 import { DEFAULT_LANGUAGE, LANGUAGE_PARAM, LANGUAGES } from "~/constants";
+import { setupI18n, translate } from "~/libs/i18n/i18n";
+import enAnalytics from "~/locales/en/analytics.json";
 import enAuth from "~/locales/en/auth.json";
 import enGenres from "~/locales/en/genres.json";
 import enTranslation from "~/locales/en/translation.json";
+import ruAnalytics from "~/locales/ru/analytics.json";
 import ruAuth from "~/locales/ru/auth.json";
 import ruGenres from "~/locales/ru/genres.json";
 import ruTranslation from "~/locales/ru/translation.json";
@@ -23,23 +23,26 @@ const syncDocument = (language: string) => {
   url.searchParams.set(LANGUAGE_PARAM, language);
   window.history.replaceState(window.history.state, "", url);
   document.documentElement.lang = language;
-  document.title = i18n.t("app.title");
+  document.title = translate("app.title");
 };
 
-i18n.on("languageChanged", syncDocument);
-
-i18n.use(initReactI18next).init({
-  lng: readUrlLanguage(),
-  fallbackLng: DEFAULT_LANGUAGE,
-  supportedLngs: LANGUAGES,
+setupI18n({
+  language: readUrlLanguage(),
+  fallbackLanguage: DEFAULT_LANGUAGE,
+  languages: LANGUAGES,
   resources: {
-    ru: { translation: ruTranslation, genres: ruGenres, auth: ruAuth },
-    en: { translation: enTranslation, genres: enGenres, auth: enAuth },
+    ru: {
+      translation: ruTranslation,
+      genres: ruGenres,
+      auth: ruAuth,
+      analytics: ruAnalytics,
+    },
+    en: {
+      translation: enTranslation,
+      genres: enGenres,
+      auth: enAuth,
+      analytics: enAnalytics,
+    },
   },
-  initAsync: false,
-  interpolation: {
-    escapeValue: false,
-  },
+  onLanguageChange: syncDocument,
 });
-
-export { i18n };

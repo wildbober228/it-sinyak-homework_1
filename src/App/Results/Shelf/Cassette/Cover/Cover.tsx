@@ -1,4 +1,4 @@
-import { observer } from "mobx-react-lite";
+import { observer } from "~/libs/state/state";
 
 import styles from "./Cover.module.css";
 

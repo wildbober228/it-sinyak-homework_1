@@ -1,9 +1,10 @@
-import { useTranslation } from "react-i18next";
-
 import { ROUTES } from "~/App/constants";
-import { api } from "~/App/logic/api";
-import { favoritesStore } from "~/App/logic/favoritesStore";
-import { sessionStore } from "~/App/logic/sessionStore";
+import { analyticsStore } from "~/App/stores/analyticsStore";
+import { favoritesStore } from "~/App/stores/favoritesStore";
+import { sessionStore } from "~/App/stores/sessionStore";
+import { api } from "~/libs/api/api";
+import { useTranslation } from "~/libs/i18n/i18n";
+import { time } from "~/libs/time/time";
 
 import { logOut } from "./tasks/logOut";
 
@@ -22,6 +23,8 @@ const deps = {
   session: sessionStore,
   favorites: favoritesStore,
   api,
+  analytics: analyticsStore,
+  time,
 };
 
 export const usePresenter = (): AccountViewModel => {

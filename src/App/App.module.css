@@ -89,3 +89,20 @@
     text-shadow: none;
   }
 }
+
+@media (max-width: 520px) {
+  .app {
+    padding-top: 112px;
+  }
+
+  .idle {
+    padding-top: max(18vh, 112px);
+  }
+
+  .toolbar {
+    left: 0;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 8px;
+  }
+}

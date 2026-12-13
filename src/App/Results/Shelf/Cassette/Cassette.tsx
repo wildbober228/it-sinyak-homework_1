@@ -1,6 +1,5 @@
-import { observer } from "mobx-react-lite";
-
-import { FavoriteStar } from "~/App/components/FavoriteStar/FavoriteStar";
+import { FavoriteToggle } from "~/App/Results/Shelf/components/FavoriteToggle/FavoriteToggle";
+import { observer } from "~/libs/state/state";
 
 import { Cover } from "./Cover/Cover";
 import type { CassetteProps } from "./logic/usePresenter";
@@ -10,7 +9,7 @@ import { Spine } from "./Spine/Spine";
 import styles from "./Cassette.module.css";
 
 export const Cassette = observer(
-  ({ show, isPulledOut, onPullOut }: CassetteProps) => {
+  ({ show, isPulledOut, onPullOut, onChoose }: CassetteProps) => {
     const {
       className,
       title,
@@ -21,8 +20,9 @@ export const Cassette = observer(
       coverHitLabel,
       isPressed,
       pullOut,
-      favorite,
-    } = usePresenter({ show, isPulledOut, onPullOut });
+      choose,
+      favoriteShow,
+    } = usePresenter({ show, isPulledOut, onPullOut, onChoose });
 
     return (
       <li className={styles.slot}>
@@ -33,7 +33,7 @@ export const Cassette = observer(
           aria-pressed={isPressed}
           onMouseEnter={pullOut}
           onFocus={pullOut}
-          onClick={pullOut}
+          onClick={choose}
         >
           <Spine
             title={title}
@@ -44,12 +44,7 @@ export const Cassette = observer(
           <Cover title={title} image={image} hitLabel={coverHitLabel} />
         </button>
         <span className={styles.sticker}>
-          <FavoriteStar
-            isActive={favorite.isActive}
-            isBusy={favorite.isBusy}
-            label={favorite.label}
-            onToggle={favorite.toggle}
-          />
+          <FavoriteToggle show={favoriteShow} />
         </span>
       </li>
     );

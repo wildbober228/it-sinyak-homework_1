@@ -1,4 +1,4 @@
-import { observer } from "mobx-react-lite";
+import { observer } from "~/libs/state/state";
 
 import { EmptyShelf } from "./EmptyShelf/EmptyShelf";
 import { GenreFilter } from "./GenreFilter/GenreFilter";

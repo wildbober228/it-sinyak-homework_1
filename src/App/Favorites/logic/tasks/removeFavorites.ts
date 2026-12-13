@@ -1,12 +1,9 @@
-import type { ExpireSessionDeps } from "~/App/logic/tasks/expireSession";
-import { expireSession } from "~/App/logic/tasks/expireSession";
-import { showToast } from "~/App/logic/tasks/showToast";
-import type {
-  FavoritesList,
-  FavoritesStatus,
-  RequestError,
-  Show,
-} from "~/App/types";
+import type { ExpireSessionDeps } from "~/App/tasks/expireSession";
+import { expireSession } from "~/App/tasks/expireSession";
+import { showToast } from "~/App/tasks/showToast";
+import { trackEvent } from "~/App/tasks/trackEvent";
+import type { FavoritesStatus } from "~/App/types";
+import type { FavoritesList, RequestError, Show } from "~/libs/api/types";
 
 type RemoveFavoritesDeps = ExpireSessionDeps & {
   favorites: {
@@ -20,7 +17,7 @@ type RemoveFavoritesDeps = ExpireSessionDeps & {
 };
 
 export const removeFavorites = async (
-  { session, favorites, toasts, api }: RemoveFavoritesDeps,
+  { session, favorites, toasts, api, analytics, time }: RemoveFavoritesDeps,
   ids: number[],
 ) => {
   if (ids.length === 0) return { error: null };
@@ -31,6 +28,7 @@ export const removeFavorites = async (
     const { items } = await api.deleteFavorites(ids);
 
     favorites.setShows("ready", items);
+    trackEvent({ analytics, time }, "favorites_removed", { count: ids.length });
     showToast(
       { toasts },
       removed.length === 1
@@ -41,7 +39,7 @@ export const removeFavorites = async (
     return { error: null };
   } catch (error) {
     if (api.toRequestError(error).code === "unauthorized") {
-      expireSession({ session, favorites, toasts });
+      expireSession({ session, favorites, toasts, analytics, time });
     } else {
       showToast({ toasts }, { kind: "failed" });
     }

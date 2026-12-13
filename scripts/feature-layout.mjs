@@ -1,22 +1,34 @@
 import { readdirSync } from "node:fs";
-import { basename, dirname, join, relative } from "node:path";
+import { basename, dirname, join, sep } from "node:path";
 
+import { layerOf } from "./feature-parts.mjs";
+import { findTaskFolderProblem } from "./task-folder-layout.mjs";
+import { findHelperProblem, findUtilsProblem } from "./utils-layout.mjs";
+
+const LIBS_DIR = "libs";
+const CORE_DIR = "core";
+const ADAPTERS_DIR = "adapters";
 const ROOT_MODULE = /^(types|constants)\.ts$/;
-const LOGIC_ONLY_MODULE = /^(use\w+|\w+Store|api|http|utils)\.ts$/;
+const HOOK_FILE = /^use\w+\.ts$/;
+const STORE_FILE = /^\w+Store\.ts$/;
+const SERVER_ADAPTER = /^(api|http)\.ts$/;
 
-const isTasksDir = (dir) =>
-  basename(dir) === "tasks" && basename(dirname(dir)) === "logic";
+const libEntry = (lib) => new RegExp(`^${lib}\\.tsx?$`);
 
-export const featureOf = (dir) => {
-  if (isTasksDir(dir)) return dirname(dirname(dir));
-  if (basename(dir) === "logic") return dirname(dir);
+const findPartProblem = (name, layer) => {
+  if (name.endsWith(".tsx")) return "разметка лежит в корне фичи";
+  if (ROOT_MODULE.test(name))
+    return "types.ts и constants.ts лежат в корне фичи";
+  if (HOOK_FILE.test(name) && layer !== "logic") return "хуки лежат в logic/";
 
-  return dir;
+  if (STORE_FILE.test(name) && !["logic", "stores"].includes(layer)) {
+    return "стор лежит в logic/ или в stores/";
+  }
+
+  return layer === "stores" && !STORE_FILE.test(name)
+    ? "в stores/ только сторы"
+    : null;
 };
-
-export const layerOf = (dir) => relative(featureOf(dir), dir);
-
-export const isTask = (file) => isTasksDir(dirname(file));
 
 const findLayoutProblem = (file) => {
   const name = basename(file);
@@ -24,37 +36,58 @@ const findLayoutProblem = (file) => {
   if (name === "interface.ts") {
     return "interface.ts не используем: тип объявляется в файле, которому он нужен";
   }
-  const layer = layerOf(dirname(file));
+
+  if (SERVER_ADAPTER.test(name)) {
+    return "запросы к серверу и транспорт лежат в libs/api/";
+  }
 
   if (name.endsWith(".d.ts")) return null;
 
-  if (layer === "") {
-    if (basename(dirname(file)) === "tasks") {
-      return "таски лежат в logic/tasks/";
-    }
+  const layer = layerOf(dirname(file));
 
-    return name.endsWith(".ts") && !ROOT_MODULE.test(name)
-      ? "логика фичи лежит в logic/"
-      : null;
-  }
+  if (layer !== "") return findPartProblem(name, layer);
 
-  if (name.endsWith(".tsx")) {
-    return "в logic/ нет разметки, перенеси в корень фичи";
-  }
-
-  if (ROOT_MODULE.test(name)) {
-    return "types.ts и constants.ts лежат в корне фичи";
-  }
-
-  return layer !== "logic" && LOGIC_ONLY_MODULE.test(name)
-    ? "в logic/tasks/ только таски, перенеси в logic/"
+  return name.endsWith(".ts") && !ROOT_MODULE.test(name)
+    ? "код фичи лежит в logic/, общий для потомков — в stores/, tasks/, utils/"
     : null;
+};
+
+const findLibProblem = (srcDir, path) => {
+  const [, lib, ...rest] = path.split(sep);
+
+  if (rest.length === 2 && rest[0] === CORE_DIR) {
+    return findHelperProblem(srcDir, path, rest[1]);
+  }
+
+  if (rest.length === 2 && rest[0] === ADAPTERS_DIR) return null;
+
+  if (rest.length !== 1) {
+    return "либа плоская: вход и функции в корне, ядро в core/, адаптеры в adapters/";
+  }
+
+  const entries = readdirSync(join(srcDir, LIBS_DIR, lib));
+  const hasEntry = entries.some((entry) => libEntry(lib).test(entry));
+
+  return hasEntry ? null : "у либы нет входа libs/<имя>/<имя>.ts";
+};
+
+const findProblem = (srcDir, path) => {
+  const utilsProblem = findUtilsProblem(srcDir, path);
+
+  if (utilsProblem !== undefined) return utilsProblem;
+
+  const taskFolderProblem = findTaskFolderProblem(srcDir, path);
+
+  if (taskFolderProblem !== undefined) return taskFolderProblem;
+
+  return path.split(sep)[0] === LIBS_DIR
+    ? findLibProblem(srcDir, path)
+    : findLayoutProblem(join(srcDir, path));
 };
 
 export const collectLayoutProblems = (srcDir) => {
   return readdirSync(srcDir, { recursive: true })
     .filter((file) => /\.tsx?$/.test(file))
-    .map((file) => join(srcDir, file))
-    .map((file) => [file, findLayoutProblem(file)])
+    .map((file) => [join(srcDir, file), findProblem(srcDir, file)])
     .filter(([, problem]) => problem);
 };

@@ -1,0 +1,43 @@
+.timeline {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  min-width: 0;
+  min-height: 240px;
+  padding: 16px;
+  border: 2px solid var(--color-plastic-edge);
+  border-radius: var(--radius-md);
+  background: var(--color-plastic);
+}
+
+.message {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.header {
+  display: grid;
+  gap: 4px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--color-plastic-edge);
+}
+
+.name {
+  margin: 0;
+  font-size: 1.125rem;
+  overflow-wrap: anywhere;
+}
+
+.summary {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-family: var(--font-osd);
+}
+
+.visits {
+  display: grid;
+  gap: 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

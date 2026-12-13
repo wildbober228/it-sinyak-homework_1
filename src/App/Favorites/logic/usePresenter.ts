@@ -1,12 +1,14 @@
 import type { RefObject } from "react";
 import { useRef, useState } from "react";
 
-import { useTranslation } from "react-i18next";
-
-import { api } from "~/App/logic/api";
-import { favoritesStore } from "~/App/logic/favoritesStore";
-import { sessionStore } from "~/App/logic/sessionStore";
-import { toastStore } from "~/App/logic/toastStore";
+import { analyticsStore } from "~/App/stores/analyticsStore";
+import { favoritesStore } from "~/App/stores/favoritesStore";
+import { sessionStore } from "~/App/stores/sessionStore";
+import { toastStore } from "~/App/stores/toastStore";
+import { trackEvent } from "~/App/tasks/trackEvent";
+import { api } from "~/libs/api/api";
+import { useTranslation } from "~/libs/i18n/i18n";
+import { time } from "~/libs/time/time";
 
 import { removeFavorites } from "./tasks/removeFavorites";
 import { useDismiss } from "./useDismiss";
@@ -28,6 +30,8 @@ const deps = {
   favorites: favoritesStore,
   toasts: toastStore,
   api,
+  analytics: analyticsStore,
+  time,
 };
 
 export const usePresenter = (): FavoritesViewModel => {
@@ -48,6 +52,11 @@ export const usePresenter = (): FavoritesViewModel => {
     setIsOpen(false);
   };
 
+  const open = () => {
+    setIsOpen(true);
+    trackEvent(deps, "favorites_menu_opened", { count });
+  };
+
   useDismiss(rootRef, isOpen, close);
 
   return {
@@ -56,7 +65,7 @@ export const usePresenter = (): FavoritesViewModel => {
     isOpen,
     label,
     count: isReady ? String(count) : t("favorites.pending"),
-    toggle: isOpen ? close : () => setIsOpen(true),
+    toggle: isOpen ? close : open,
     markedIds: marked.ids,
     toggleMark: marked.toggle,
   };

@@ -1,0 +1,76 @@
+{
+  "link": "Analytics",
+  "page": {
+    "title": "Analytics",
+    "note": "Who did what in the rental store, in time order. Data lives in server memory until it restarts.",
+    "refresh": "Refresh",
+    "refreshing": "Refreshing…"
+  },
+  "actors": {
+    "users": "Users · {{count}}",
+    "guests": "Guests · {{count}}",
+    "empty": "Nobody yet",
+    "loading": "Loading the list…",
+    "error": "Couldn't load the list. Try refreshing.",
+    "guest": "Guest {{id}}",
+    "meta_one": "{{count}} event · {{date}}",
+    "meta_other": "{{count}} events · {{date}}"
+  },
+  "timeline": {
+    "hint": "Pick a user or a guest on the left to see their actions here.",
+    "loading": "Loading the history…",
+    "error": "Couldn't load the history. Try refreshing.",
+    "notFound": "No such visitor: the server probably restarted and its memory was wiped.",
+    "summary": "{{events}} · {{visits}}",
+    "events_one": "{{count}} event",
+    "events_other": "{{count}} events",
+    "visits_one": "{{count}} visit",
+    "visits_other": "{{count}} visits"
+  },
+  "visit": {
+    "meta": "{{start}}–{{end}} · {{actions}}",
+    "actions_one": "{{count}} action",
+    "actions_other": "{{count}} actions"
+  },
+  "allGenres": "all genres",
+  "pages": {
+    "home": "catalog",
+    "login": "log in",
+    "other": "other"
+  },
+  "errors": {
+    "network": "no connection to the server",
+    "server": "server error",
+    "rateLimit": "too many requests",
+    "unauthorized": "login required",
+    "badRequest": "invalid email",
+    "unknown": "error"
+  },
+  "shelves": {
+    "dvd": "with DVDs",
+    "tapes": "with tapes"
+  },
+  "events": {
+    "page_viewed": "Opened the “{{page}}” page",
+    "search_submitted": "Searched for “{{query}}” — found: {{found}}",
+    "search_failed": "Searched for “{{query}}” — {{error}}",
+    "genre_selected": "Picked the “{{genre}}” genre — found: {{found}}",
+    "genre_cleared": "Went back to all genres — found: {{found}}",
+    "genre_failed": "Picked the “{{genre}}” genre — {{error}}",
+    "page_changed": "Flipped the shelf: page {{from}} → {{to}}",
+    "show_opened": "Pulled out the “{{title}}” tape",
+    "favorite_added": "Added “{{title}}” to favorites",
+    "favorite_removed": "Removed “{{title}}” from favorites",
+    "favorites_menu_opened": "Opened the favorites menu, shows in it: {{count}}",
+    "favorites_removed": "Removed shows from favorites: {{count}}",
+    "guest_star_clicked": "Wanted to save “{{title}}” without logging in — sent to log in",
+    "login_succeeded": "Logged in",
+    "login_failed": "Couldn't log in: {{error}}",
+    "logged_out": "Logged out",
+    "session_expired": "Session expired — became a guest",
+    "language_changed": "Switched language: {{from}} → {{to}}",
+    "server_woke": "Waited for the server to wake up: {{seconds}} s",
+    "flag_seen": "Saw the shelf {{shelf}}",
+    "unknown": "Event “{{type}}”"
+  }
+}

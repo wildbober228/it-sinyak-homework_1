@@ -1,7 +1,6 @@
-import { useTranslation } from "react-i18next";
-
-import { serverStore } from "~/App/logic/serverStore";
 import { PLACEHOLDER_COUNT } from "~/App/Results/Rewind/constants";
+import { serverStore } from "~/App/stores/serverStore";
+import { useTranslation } from "~/libs/i18n/i18n";
 
 type RewindViewModel = {
   status: string;

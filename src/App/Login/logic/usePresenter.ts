@@ -1,14 +1,15 @@
 import type { ChangeEvent, SubmitEvent } from "react";
 import { useState } from "react";
 
-import { useTranslation } from "react-i18next";
-
 import { ROUTES } from "~/App/constants";
-import { api } from "~/App/logic/api";
-import { favoritesStore } from "~/App/logic/favoritesStore";
-import { serverStore } from "~/App/logic/serverStore";
-import { sessionStore } from "~/App/logic/sessionStore";
-import type { RequestError } from "~/App/types";
+import { analyticsStore } from "~/App/stores/analyticsStore";
+import { favoritesStore } from "~/App/stores/favoritesStore";
+import { serverStore } from "~/App/stores/serverStore";
+import { sessionStore } from "~/App/stores/sessionStore";
+import { api } from "~/libs/api/api";
+import type { RequestError } from "~/libs/api/types";
+import { useTranslation } from "~/libs/i18n/i18n";
+import { time } from "~/libs/time/time";
 
 import { logIn } from "./tasks/logIn";
 import { useErrorText } from "./useErrorText";
@@ -34,6 +35,8 @@ const deps = {
   favorites: favoritesStore,
   server: serverStore,
   api,
+  analytics: analyticsStore,
+  time,
 };
 
 export const usePresenter = (): LoginViewModel => {

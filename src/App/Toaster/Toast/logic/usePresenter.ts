@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-import { toastStore } from "~/App/logic/toastStore";
+import { toastStore } from "~/App/stores/toastStore";
 import { TOAST_DURATION_MS } from "~/App/Toaster/Toast/constants";
 import type { ToastEntry } from "~/App/types";
 

@@ -1,5 +1,4 @@
-import { observer } from "mobx-react-lite";
-
+import { observer } from "~/libs/state/state";
 import { Button } from "~/ui-kit/Button/Button";
 
 import { usePresenter } from "./logic/usePresenter";

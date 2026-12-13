@@ -1,4 +1,4 @@
-import { observer } from "mobx-react-lite";
+import { observer } from "~/libs/state/state";
 
 import { FavoriteItem } from "./FavoriteItem/FavoriteItem";
 import type { FavoritesMenuProps } from "./logic/usePresenter";

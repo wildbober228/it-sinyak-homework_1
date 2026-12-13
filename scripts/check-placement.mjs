@@ -1,15 +1,19 @@
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
 
 import { collectUsages } from "./collect-usages.mjs";
+import { collectLayoutProblems } from "./feature-layout.mjs";
 import {
-  collectLayoutProblems,
   featureOf,
+  isTaskFolder,
   layerOf,
-} from "./feature-layout.mjs";
+  privateLayer,
+  publicLayer,
+} from "./feature-parts.mjs";
 import { collectPrivacyProblems } from "./logic-privacy.mjs";
 
 const ROOT = resolve(import.meta.dirname, "..");
 const SRC = join(ROOT, "src");
+const LIBS_DIR = "libs";
 
 const display = (path) => relative(ROOT, path).split(sep).join("/");
 
@@ -30,7 +34,7 @@ const commonFeature = (dirs) => {
   return ancestor;
 };
 
-const findProblem = (file, source, name, importerDirs) => {
+const findProblem = (file, source, name, importerDirs, fileImporters) => {
   const where = `${display(file)}: «${name}»`;
   const isUsedInside =
     source.match(new RegExp(`\\b${name}\\b`, "g")).length > 1;
@@ -42,13 +46,30 @@ const findProblem = (file, source, name, importerDirs) => {
   }
 
   const moduleDir = dirname(file);
+
+  if (relative(SRC, moduleDir).split(sep)[0] === LIBS_DIR) return null;
+
+  if (
+    isTaskFolder(moduleDir) &&
+    basename(file, ".ts") !== basename(moduleDir)
+  ) {
+    return null;
+  }
+
   const target = commonFeature(
     isUsedInside ? [...importerDirs, moduleDir] : importerDirs,
   );
+  const isShared = [...fileImporters].some((dir) => featureOf(dir) !== target);
+  const layer = layerOf(moduleDir);
+  const wanted = isShared ? publicLayer(layer) : privateLayer(layer);
 
-  return target === featureOf(moduleDir)
-    ? null
-    : `${where} — ближайшая общая фича мест использования ${display(target)}/, перенеси в ${display(join(target, layerOf(moduleDir)))}/`;
+  if (target === featureOf(moduleDir) && wanted === layer) return null;
+
+  const usage = isShared
+    ? `нужен потомкам ${display(target)}/`
+    : `нужен только ${display(target)}/`;
+
+  return `${where} — ${usage}, перенеси в ${display(join(target, wanted))}/`;
 };
 
 const problems = [
@@ -58,8 +79,18 @@ const problems = [
 let checked = 0;
 
 for (const [file, { source, exports }] of collectUsages(SRC)) {
+  const fileImporters = new Set(
+    [...exports.values()].flatMap((dirs) => [...dirs]),
+  );
+
   for (const [name, importerDirs] of exports) {
-    const problem = findProblem(file, source, name, importerDirs);
+    const problem = findProblem(
+      file,
+      source,
+      name,
+      importerDirs,
+      fileImporters,
+    );
 
     checked += 1;
     if (problem) problems.push(problem);

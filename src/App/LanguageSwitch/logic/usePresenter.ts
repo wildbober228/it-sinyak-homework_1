@@ -1,6 +1,7 @@
-import { useTranslation } from "react-i18next";
-
+import { analyticsStore } from "~/App/stores/analyticsStore";
 import { LANGUAGES } from "~/constants";
+import { useTranslation } from "~/libs/i18n/i18n";
+import { time } from "~/libs/time/time";
 import type { Language } from "~/types";
 
 import { changeLanguage } from "./tasks/changeLanguage";
@@ -19,7 +20,8 @@ type LanguageSwitchViewModel = {
 };
 
 export const usePresenter = (): LanguageSwitchViewModel => {
-  const { t, i18n } = useTranslation();
+  const i18n = useTranslation();
+  const { t } = i18n;
 
   return {
     label: t("languageSwitch.label"),
@@ -27,8 +29,9 @@ export const usePresenter = (): LanguageSwitchViewModel => {
       code: language,
       short: language.toUpperCase(),
       name: t("language.name", { lng: language }),
-      isActive: i18n.resolvedLanguage === language,
-      onSelect: () => changeLanguage({ i18n }, language),
+      isActive: i18n.language === language,
+      onSelect: () =>
+        changeLanguage({ i18n, analytics: analyticsStore, time }, language),
     })),
   };
 };

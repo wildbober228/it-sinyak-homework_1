@@ -38,6 +38,23 @@
               {
                 "group": ["../**"],
                 "message": "Импорт вверх по дереву — через алиас `~/` (ARCHITECTURE.md, «Правила импорта»)."
+              },
+              {
+                "group": [
+                  "mobx",
+                  "mobx/**",
+                  "mobx-react-lite",
+                  "mobx-react-lite/**",
+                  "i18next",
+                  "i18next/**",
+                  "react-i18next",
+                  "react-i18next/**",
+                  "react-router",
+                  "react-router/**",
+                  "debounce",
+                  "debounce/**"
+                ],
+                "message": "Сторонний пакет подключается только через обёртку в src/libs/ (ARCHITECTURE.md, раздел 11)."
               }
             ]
           }
@@ -53,7 +70,58 @@
   },
   "overrides": [
     {
-      "includes": ["src/**/logic/tasks/**"],
+      "includes": ["src/**/tasks/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["../**"],
+                    "message": "Импорт вверх по дереву — через алиас `~/` (ARCHITECTURE.md, «Правила импорта»)."
+                  },
+                  {
+                    "group": ["react", "react/**", "react-dom", "react-dom/**"],
+                    "message": "Таски не зависят от React (ARCHITECTURE.md, «Таски»)."
+                  },
+                  {
+                    "group": [
+                      "mobx",
+                      "mobx/**",
+                      "mobx-react-lite",
+                      "mobx-react-lite/**",
+                      "i18next",
+                      "i18next/**",
+                      "react-i18next",
+                      "react-i18next/**",
+                      "react-router",
+                      "react-router/**",
+                      "debounce",
+                      "debounce/**",
+                      "~/libs/**",
+                      "!~/libs/*/types"
+                    ],
+                    "message": "Таски не зависят от сторонних пакетов и обёрток: нужное приходит в deps, из libs можно брать только типы (ARCHITECTURE.md, «Таски»)."
+                  },
+                  {
+                    "group": [
+                      "~/**/logic/*Store",
+                      "~/**/stores/*",
+                      "~/logic/i18n"
+                    ],
+                    "message": "Таска получает сторы, api и i18n через deps (ARCHITECTURE.md, «Таски»)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/**/utils/**"],
       "linter": {
         "rules": {
           "style": {
@@ -71,18 +139,33 @@
                       "react/**",
                       "react-dom",
                       "react-dom/**",
+                      "mobx",
+                      "mobx/**",
                       "mobx-react-lite",
-                      "react-router"
+                      "mobx-react-lite/**",
+                      "i18next",
+                      "i18next/**",
+                      "react-i18next",
+                      "react-i18next/**",
+                      "react-router",
+                      "react-router/**",
+                      "debounce",
+                      "debounce/**",
+                      "~/libs/**",
+                      "!~/libs/*/types"
                     ],
-                    "message": "Таски не зависят от React (ARCHITECTURE.md, «Таски»)."
+                    "message": "Утилита не знает о React, пакетах и обёртках, из libs можно брать только типы (ARCHITECTURE.md, «Утилиты»)."
                   },
                   {
                     "group": [
                       "~/**/logic/*Store",
-                      "~/**/logic/api",
-                      "~/logic/i18n"
+                      "~/**/stores/*",
+                      "~/logic/i18n",
+                      "~/**/logic/tasks/**",
+                      "~/**/tasks/**",
+                      "~/**/logic/use*"
                     ],
-                    "message": "Таска получает сторы, api и i18n через deps (ARCHITECTURE.md, «Таски»)."
+                    "message": "Утилита не читает сторы, не зовёт таски и хуки: всё нужное приходит аргументами (ARCHITECTURE.md, «Утилиты»)."
                   }
                 ]
               }
@@ -106,13 +189,223 @@
                   },
                   {
                     "group": [
+                      "mobx",
+                      "mobx/**",
+                      "mobx-react-lite",
+                      "mobx-react-lite/**",
+                      "i18next",
+                      "i18next/**",
+                      "react-i18next",
+                      "react-i18next/**",
+                      "react-router",
+                      "react-router/**",
+                      "debounce",
+                      "debounce/**"
+                    ],
+                    "message": "Сторонний пакет подключается только через обёртку в src/libs/ (ARCHITECTURE.md, раздел 11)."
+                  },
+                  {
+                    "group": ["~/App", "~/App/**", "~/logic", "~/logic/**"],
+                    "message": "ui-kit не знает о предметной области, тексты получает через props (ARCHITECTURE.md, «Дерево»)."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/libs/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["../**"],
+                    "message": "Импорт вверх по дереву — через алиас `~/` (ARCHITECTURE.md, «Правила импорта»)."
+                  },
+                  {
+                    "group": [
                       "~/App",
                       "~/App/**",
                       "~/logic",
                       "~/logic/**",
-                      "react-i18next"
+                      "~/ui-kit",
+                      "~/ui-kit/**",
+                      "~/locales/**",
+                      "~/constants",
+                      "~/types"
                     ],
-                    "message": "ui-kit не знает о предметной области, тексты получает через props (ARCHITECTURE.md, «Дерево»)."
+                    "message": "Обёртка не знает о приложении, настройки получает аргументами (ARCHITECTURE.md, раздел 11)."
+                  },
+                  {
+                    "group": [
+                      "mobx",
+                      "mobx/**",
+                      "mobx-react-lite",
+                      "mobx-react-lite/**",
+                      "i18next",
+                      "i18next/**",
+                      "react-i18next",
+                      "react-i18next/**",
+                      "react-router",
+                      "react-router/**",
+                      "debounce",
+                      "debounce/**"
+                    ],
+                    "message": "Чужой пакет импортирует только адаптер libs/<имя>/adapters/ (ARCHITECTURE.md, раздел 11)."
+                  }
+                ]
+              }
+            },
+            "noRestrictedGlobals": {
+              "level": "error",
+              "options": {
+                "deniedGlobals": {
+                  "fetch": "Платформу трогает только адаптер libs/<имя>/adapters/ (ARCHITECTURE.md, раздел 11).",
+                  "localStorage": "Платформу трогает только адаптер libs/<имя>/adapters/ (ARCHITECTURE.md, раздел 11).",
+                  "sessionStorage": "Платформу трогает только адаптер libs/<имя>/adapters/ (ARCHITECTURE.md, раздел 11).",
+                  "setTimeout": "Платформу трогает только адаптер libs/<имя>/adapters/ (ARCHITECTURE.md, раздел 11).",
+                  "clearTimeout": "Платформу трогает только адаптер libs/<имя>/adapters/ (ARCHITECTURE.md, раздел 11).",
+                  "setInterval": "Платформу трогает только адаптер libs/<имя>/adapters/ (ARCHITECTURE.md, раздел 11).",
+                  "clearInterval": "Платформу трогает только адаптер libs/<имя>/adapters/ (ARCHITECTURE.md, раздел 11).",
+                  "window": "Платформу трогает только адаптер libs/<имя>/adapters/ (ARCHITECTURE.md, раздел 11).",
+                  "document": "Платформу трогает только адаптер libs/<имя>/adapters/ (ARCHITECTURE.md, раздел 11).",
+                  "navigator": "Платформу трогает только адаптер libs/<имя>/adapters/ (ARCHITECTURE.md, раздел 11).",
+                  "location": "Платформу трогает только адаптер libs/<имя>/adapters/ (ARCHITECTURE.md, раздел 11).",
+                  "history": "Платформу трогает только адаптер libs/<имя>/adapters/ (ARCHITECTURE.md, раздел 11)."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/libs/*/adapters/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["../**"],
+                    "message": "Импорт вверх по дереву — через алиас `~/` (ARCHITECTURE.md, «Правила импорта»)."
+                  },
+                  {
+                    "group": [
+                      "~/App",
+                      "~/App/**",
+                      "~/logic",
+                      "~/logic/**",
+                      "~/ui-kit",
+                      "~/ui-kit/**",
+                      "~/locales/**",
+                      "~/constants",
+                      "~/types"
+                    ],
+                    "message": "Обёртка не знает о приложении, настройки получает аргументами (ARCHITECTURE.md, раздел 11)."
+                  }
+                ]
+              }
+            },
+            "noRestrictedGlobals": "off"
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/libs/*/core/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["../**"],
+                    "message": "Импорт вверх по дереву — через алиас `~/` (ARCHITECTURE.md, «Правила импорта»)."
+                  },
+                  {
+                    "group": [
+                      "~/App",
+                      "~/App/**",
+                      "~/logic",
+                      "~/logic/**",
+                      "~/ui-kit",
+                      "~/ui-kit/**",
+                      "~/locales/**",
+                      "~/constants",
+                      "~/types"
+                    ],
+                    "message": "Обёртка не знает о приложении, настройки получает аргументами (ARCHITECTURE.md, раздел 11)."
+                  },
+                  {
+                    "group": [
+                      "mobx",
+                      "mobx/**",
+                      "mobx-react-lite",
+                      "mobx-react-lite/**",
+                      "i18next",
+                      "i18next/**",
+                      "react-i18next",
+                      "react-i18next/**",
+                      "react-router",
+                      "react-router/**",
+                      "debounce",
+                      "debounce/**"
+                    ],
+                    "message": "Чужой пакет импортирует только адаптер libs/<имя>/adapters/ (ARCHITECTURE.md, раздел 11)."
+                  },
+                  {
+                    "group": ["react", "react/**", "react-dom", "react-dom/**"],
+                    "message": "Ядро либы — чистые функции без React (ARCHITECTURE.md, раздел 11)."
+                  }
+                ]
+              }
+            },
+            "noRestrictedGlobals": {
+              "level": "error",
+              "options": {
+                "deniedGlobals": {
+                  "fetch": "Платформу трогает только адаптер libs/<имя>/adapters/ (ARCHITECTURE.md, раздел 11).",
+                  "localStorage": "Платформу трогает только адаптер libs/<имя>/adapters/ (ARCHITECTURE.md, раздел 11).",
+                  "sessionStorage": "Платформу трогает только адаптер libs/<имя>/adapters/ (ARCHITECTURE.md, раздел 11).",
+                  "setTimeout": "Платформу трогает только адаптер libs/<имя>/adapters/ (ARCHITECTURE.md, раздел 11).",
+                  "clearTimeout": "Платформу трогает только адаптер libs/<имя>/adapters/ (ARCHITECTURE.md, раздел 11).",
+                  "setInterval": "Платформу трогает только адаптер libs/<имя>/adapters/ (ARCHITECTURE.md, раздел 11).",
+                  "clearInterval": "Платформу трогает только адаптер libs/<имя>/adapters/ (ARCHITECTURE.md, раздел 11).",
+                  "window": "Платформу трогает только адаптер libs/<имя>/adapters/ (ARCHITECTURE.md, раздел 11).",
+                  "document": "Платформу трогает только адаптер libs/<имя>/adapters/ (ARCHITECTURE.md, раздел 11).",
+                  "navigator": "Платформу трогает только адаптер libs/<имя>/adapters/ (ARCHITECTURE.md, раздел 11).",
+                  "location": "Платформу трогает только адаптер libs/<имя>/adapters/ (ARCHITECTURE.md, раздел 11).",
+                  "history": "Платформу трогает только адаптер libs/<имя>/adapters/ (ARCHITECTURE.md, раздел 11)."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/i18next.d.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": ["../**"],
+                    "message": "Импорт вверх по дереву — через алиас `~/` (ARCHITECTURE.md, «Правила импорта»)."
                   }
                 ]
               }

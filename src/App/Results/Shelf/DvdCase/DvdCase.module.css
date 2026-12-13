@@ -1,0 +1,90 @@
+.slot {
+  position: relative;
+  display: flex;
+  flex: 0 1 var(--dvd-width);
+  min-width: 0;
+  isolation: isolate;
+  animation: arrive 460ms var(--ease-out) both;
+}
+
+.slot:last-child,
+.pulledOut {
+  flex-shrink: 0;
+}
+
+.pulledOut {
+  z-index: 1;
+}
+
+.slot:nth-child(2) {
+  animation-delay: 60ms;
+}
+
+.slot:nth-child(3) {
+  animation-delay: 120ms;
+}
+
+.slot:nth-child(4) {
+  animation-delay: 180ms;
+}
+
+.case {
+  position: relative;
+  flex: 0 0 var(--dvd-width);
+  height: var(--dvd-height);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  filter: brightness(0.7) saturate(0.8);
+  transition:
+    transform 420ms var(--ease-out),
+    filter 420ms var(--ease-out);
+}
+
+.case[aria-pressed="true"] {
+  filter: none;
+  transform: translateY(-12px);
+}
+
+.case:focus-visible {
+  outline: 2px solid var(--color-neon-cyan);
+  outline-offset: 3px;
+}
+
+.sticker {
+  position: absolute;
+  top: -15px;
+  left: 16px;
+  z-index: 1;
+  transition: transform 420ms var(--ease-out);
+}
+
+.case[aria-pressed="true"] + .sticker {
+  transform: translateY(-12px);
+}
+
+.toneCyan {
+  --tone: var(--color-neon-cyan);
+}
+
+.tonePink {
+  --tone: var(--color-neon-pink);
+}
+
+.toneAmber {
+  --tone: var(--color-neon-amber);
+}
+
+.toneViolet {
+  --tone: #b48cff;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}

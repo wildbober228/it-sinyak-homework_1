@@ -1,0 +1,45 @@
+.event {
+  position: relative;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 10px;
+  padding: 6px 0 6px 16px;
+}
+
+.event::before {
+  position: absolute;
+  top: 12px;
+  left: -6px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--dot);
+  box-shadow: 0 0 8px var(--dot);
+  content: "";
+}
+
+.time {
+  color: var(--color-text-muted);
+  font-family: var(--font-osd);
+  font-size: 0.875rem;
+}
+
+.text {
+  overflow-wrap: anywhere;
+}
+
+.browse {
+  --dot: var(--color-neon-cyan);
+}
+
+.favorites {
+  --dot: var(--color-neon-amber);
+}
+
+.account {
+  --dot: var(--color-neon-pink);
+}
+
+.system {
+  --dot: var(--color-text-muted);
+}

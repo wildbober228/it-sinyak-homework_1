@@ -1,9 +1,8 @@
-import { useTranslation } from "react-i18next";
-
-import { api } from "~/App/logic/api";
-import { searchStore } from "~/App/logic/searchStore";
-import { serverStore } from "~/App/logic/serverStore";
-import { loadShows } from "~/App/logic/tasks/loadShows";
+import { searchStore } from "~/App/stores/searchStore";
+import { serverStore } from "~/App/stores/serverStore";
+import { loadShows } from "~/App/tasks/loadShows";
+import { api } from "~/libs/api/api";
+import { useTranslation } from "~/libs/i18n/i18n";
 
 type ResultsViewModel = {
   label: string;

@@ -1,0 +1,84 @@
+{
+  "link": "Аналитика",
+  "page": {
+    "title": "Аналитика",
+    "note": "Кто и что делал в прокате — по времени. Данные живут в памяти сервера до его перезапуска.",
+    "refresh": "Обновить",
+    "refreshing": "Обновляем…"
+  },
+  "actors": {
+    "users": "Пользователи · {{count}}",
+    "guests": "Гости · {{count}}",
+    "empty": "Пока никого",
+    "loading": "Загружаем список…",
+    "error": "Не удалось загрузить список. Попробуйте обновить.",
+    "guest": "Гость {{id}}",
+    "meta_one": "{{count}} событие · {{date}}",
+    "meta_few": "{{count}} события · {{date}}",
+    "meta_many": "{{count}} событий · {{date}}",
+    "meta_other": "{{count}} события · {{date}}"
+  },
+  "timeline": {
+    "hint": "Выберите пользователя или гостя слева — здесь появится история его действий.",
+    "loading": "Загружаем историю…",
+    "error": "Не удалось загрузить историю. Попробуйте обновить.",
+    "notFound": "Такого участника нет: похоже, сервер перезапустился и память очистилась.",
+    "summary": "{{events}} · {{visits}}",
+    "events_one": "{{count}} событие",
+    "events_few": "{{count}} события",
+    "events_many": "{{count}} событий",
+    "events_other": "{{count}} события",
+    "visits_one": "{{count}} визит",
+    "visits_few": "{{count}} визита",
+    "visits_many": "{{count}} визитов",
+    "visits_other": "{{count}} визита"
+  },
+  "visit": {
+    "meta": "{{start}}–{{end}} · {{actions}}",
+    "actions_one": "{{count}} действие",
+    "actions_few": "{{count}} действия",
+    "actions_many": "{{count}} действий",
+    "actions_other": "{{count}} действия"
+  },
+  "allGenres": "все жанры",
+  "pages": {
+    "home": "каталог",
+    "login": "вход",
+    "other": "другая"
+  },
+  "errors": {
+    "network": "нет связи с сервером",
+    "server": "ошибка сервера",
+    "rateLimit": "слишком много запросов",
+    "unauthorized": "нужен вход",
+    "badRequest": "неверный email",
+    "unknown": "ошибка"
+  },
+  "shelves": {
+    "dvd": "с DVD",
+    "tapes": "с кассетами"
+  },
+  "events": {
+    "page_viewed": "Открыл страницу «{{page}}»",
+    "search_submitted": "Искал «{{query}}» — найдено: {{found}}",
+    "search_failed": "Искал «{{query}}» — {{error}}",
+    "genre_selected": "Выбрал жанр «{{genre}}» — найдено: {{found}}",
+    "genre_cleared": "Вернулся ко всем жанрам — найдено: {{found}}",
+    "genre_failed": "Выбрал жанр «{{genre}}» — {{error}}",
+    "page_changed": "Перелистнул полку: страница {{from}} → {{to}}",
+    "show_opened": "Вытащил кассету «{{title}}»",
+    "favorite_added": "Добавил в избранное «{{title}}»",
+    "favorite_removed": "Убрал из избранного «{{title}}»",
+    "favorites_menu_opened": "Открыл меню избранного, сериалов в нём: {{count}}",
+    "favorites_removed": "Убрал из избранного сериалов: {{count}}",
+    "guest_star_clicked": "Хотел сохранить «{{title}}» без входа — отправили на вход",
+    "login_succeeded": "Вошёл в аккаунт",
+    "login_failed": "Не смог войти: {{error}}",
+    "logged_out": "Вышел из аккаунта",
+    "session_expired": "Сессия истекла — стал гостем",
+    "language_changed": "Сменил язык: {{from}} → {{to}}",
+    "server_woke": "Ждал, пока проснётся сервер: {{seconds}} с",
+    "flag_seen": "Увидел полку {{shelf}}",
+    "unknown": "Событие «{{type}}»"
+  }
+}

@@ -39,6 +39,7 @@
   },
   "shelf": {
     "label": "Кассеты на полке",
+    "dvdLabel": "Диски на полке",
     "catalogNumber": "№{{number}}",
     "spineHit": "Хит",
     "coverHit": "Хит проката"

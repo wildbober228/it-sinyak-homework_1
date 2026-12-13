@@ -1,7 +1,6 @@
-import { useTranslation } from "react-i18next";
-
-import { favoritesStore } from "~/App/logic/favoritesStore";
-import type { Show } from "~/App/types";
+import { favoritesStore } from "~/App/stores/favoritesStore";
+import type { Show } from "~/libs/api/types";
+import { useTranslation } from "~/libs/i18n/i18n";
 
 export type FavoritesMenuProps = {
   markedIds: ReadonlySet<number>;

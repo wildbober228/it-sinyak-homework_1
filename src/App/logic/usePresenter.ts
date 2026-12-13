@@ -1,8 +1,11 @@
-import { useTranslation } from "react-i18next";
-
 import { ROUTES } from "~/App/constants";
+import { searchStore } from "~/App/stores/searchStore";
+import { useTranslation } from "~/libs/i18n/i18n";
+import { useCurrentPath } from "~/libs/router/router";
 
-import { searchStore } from "./searchStore";
+import { useAnalytics } from "./useAnalytics";
+import { useFeatureFlags } from "./useFeatureFlags";
+import { usePageViews } from "./usePageViews";
 import { useSession } from "./useSession";
 
 import styles from "~/App/App.module.css";
@@ -11,6 +14,7 @@ type AppViewModel = {
   className: string;
   homePath: string;
   loginPath: string;
+  analyticsRoute: string;
   eyebrow: string;
   sign: string;
   tagline: string;
@@ -19,16 +23,21 @@ type AppViewModel = {
 
 export const usePresenter = (): AppViewModel => {
   const { t } = useTranslation();
+  const isIdle =
+    useCurrentPath() === ROUTES.home && searchStore.status === "idle";
 
   useSession();
+  useFeatureFlags();
+  useAnalytics();
+  usePageViews();
 
-  const className =
-    searchStore.status === "idle" ? `${styles.app} ${styles.idle}` : styles.app;
+  const className = isIdle ? `${styles.app} ${styles.idle}` : styles.app;
 
   return {
     className,
     homePath: ROUTES.home,
     loginPath: ROUTES.login,
+    analyticsRoute: ROUTES.analyticsRoute,
     eyebrow: t("app.eyebrow"),
     sign: t("app.sign"),
     tagline: t("app.tagline"),

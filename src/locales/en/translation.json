@@ -37,6 +37,7 @@
   },
   "shelf": {
     "label": "Tapes on the shelf",
+    "dvdLabel": "Discs on the shelf",
     "catalogNumber": "#{{number}}",
     "spineHit": "Hit",
     "coverHit": "Rental hit"

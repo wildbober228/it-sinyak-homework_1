@@ -1,6 +1,5 @@
-import { useTranslation } from "react-i18next";
-
 import type { ToastEntry } from "~/App/types";
+import { useTranslation } from "~/libs/i18n/i18n";
 
 export const useToastText = (toast: ToastEntry) => {
   const { t } = useTranslation();

@@ -1,7 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
-import { HashRouter } from "react-router";
+import { Router } from "~/libs/router/router";
 
 import { App } from "./App/App";
 
@@ -16,8 +16,8 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
   <StrictMode>
-    <HashRouter>
+    <Router>
       <App />
-    </HashRouter>
+    </Router>
   </StrictMode>,
 );

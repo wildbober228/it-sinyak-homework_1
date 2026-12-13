@@ -1,6 +1,5 @@
-import { observer } from "mobx-react-lite";
-import { Link, Navigate } from "react-router";
-
+import { Link, Redirect } from "~/libs/router/router";
+import { observer } from "~/libs/state/state";
 import { Button } from "~/ui-kit/Button/Button";
 
 import { usePresenter } from "./logic/usePresenter";
@@ -58,5 +57,5 @@ export const Login = observer(() => {
     </section>
   );
 
-  return isLoggedIn ? <Navigate to={homePath} replace /> : form;
+  return isLoggedIn ? <Redirect to={homePath} /> : form;
 });

@@ -1,13 +1,18 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { basename, dirname, join, relative, resolve, sep } from "node:path";
 
-import { featureOf } from "./feature-layout.mjs";
+import {
+  featureOf,
+  isPrivateLayer,
+  isTaskFolder,
+  layerOf,
+} from "./feature-parts.mjs";
 
 const IMPORT_SPECIFIER = /(?:from|import)\s*["']([^"']+)["']/g;
-const LOGIC_SEGMENT = `${sep}logic${sep}`;
 const IMPLEMENTATION = /^(\w+Store|api)$/;
 const HOOK = /^use\w+$/;
-const TRANSPORT = "http";
+const LIBS_DIR = "libs";
+const LIB_PUBLIC = /^(types|constants)$/;
 
 const isInside = (dir, root) => dir === root || dir.startsWith(`${root}${sep}`);
 
@@ -25,37 +30,63 @@ const canAssemble = (importer) => {
   return IMPLEMENTATION.test(name) || (HOOK.test(name) && isInLogic);
 };
 
+const findLibImportProblem = (srcDir, importer, target) => {
+  const [root, lib, name] = relative(srcDir, target).split(sep);
+
+  if (root !== LIBS_DIR || !name) return undefined;
+  if (isInside(dirname(importer), join(srcDir, LIBS_DIR, lib))) return null;
+
+  if (name !== lib && !LIB_PUBLIC.test(name)) {
+    return `внутренний модуль либы, импортируй её вход libs/${lib}/${lib}`;
+  }
+
+  return IMPLEMENTATION.test(name) && !canAssemble(importer)
+    ? "api импортируют презентеры, их хуки и сторы; таска получает его через deps"
+    : null;
+};
+
+const findAccessProblem = (srcDir, importerDir, targetDir) => {
+  const owner = featureOf(targetDir);
+  const layer = layerOf(targetDir);
+  const where = relative(srcDir, owner) || "src";
+
+  if (isPrivateLayer(layer)) {
+    return featureOf(importerDir) === owner
+      ? null
+      : `logic/ — код только ${where}; потомкам — через stores/, tasks/, utils/`;
+  }
+
+  return isInside(importerDir, owner)
+    ? null
+    : `${layer.split(sep)[0]}/ фичи ${where} открыта только её поддереву`;
+};
+
 const findProblem = (srcDir, importer, target) => {
-  const index = target.lastIndexOf(LOGIC_SEGMENT);
+  const libProblem = findLibImportProblem(srcDir, importer, target);
 
-  if (index === -1) return null;
+  if (libProblem !== undefined) return libProblem;
 
-  const owner = target.slice(0, index);
+  const targetDir = dirname(target);
+
+  if (layerOf(targetDir) === "") return null;
+
   const importerDir = dirname(importer);
   const name = basename(target);
-  const isOwnFeature = featureOf(importerDir) === owner;
+  const accessProblem = findAccessProblem(srcDir, importerDir, targetDir);
 
-  if (!isInside(importerDir, owner)) {
-    return `logic/ фичи ${relative(srcDir, owner) || "src"} приватна, импорт снаружи`;
-  }
-
-  if (name === TRANSPORT && basename(importer) !== "api.ts") {
-    return "транспорт http.ts импортирует только api.ts, остальные зовут api";
-  }
-
-  if (IMPLEMENTATION.test(name) && !canAssemble(importer)) {
-    return "стор и api.ts импортируют презентер, его хуки и другие реализации; таска получает их через deps";
-  }
+  if (accessProblem) return accessProblem;
 
   if (
-    HOOK.test(name) &&
-    dirname(target) === join(owner, "logic") &&
-    !isOwnFeature
+    isTaskFolder(targetDir) &&
+    name !== basename(targetDir) &&
+    importerDir !== targetDir
   ) {
-    return "презентер и доп. хуки импортирует только своя фича";
+    return "утилиту таски импортирует только её таска, нужна другим — перенеси в utils/";
   }
 
-  return null;
+  return IMPLEMENTATION.test(name) && !canAssemble(importer)
+    ? "стор и api.ts импортируют презентер, его хуки и другие реализации; таска получает их через deps"
+    : null;
 };
 
 export const collectPrivacyProblems = (srcDir) => {

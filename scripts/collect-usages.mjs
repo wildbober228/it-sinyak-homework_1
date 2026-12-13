@@ -1,11 +1,12 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { basename, dirname, join, resolve } from "node:path";
 
-import { isTask } from "./feature-layout.mjs";
+import { exportNames } from "./export-names.mjs";
+import { isTask } from "./feature-parts.mjs";
+import { isHelper } from "./utils-layout.mjs";
 
-const NON_UI_MODULE = /^(\w+Store|api|http|types|utils|constants)\.ts$/;
-const EXPORT_DECLARATION =
-  /^export\s+(?:async\s+)?(?:const|let|function|class|type|interface|enum)\s+([\w$]+)/gm;
+const isAdapter = (file) => basename(dirname(file)) === "adapters";
+const NON_UI_MODULE = /^(\w+Store|api|http|types|constants)\.ts$/;
 const NAMED_IMPORT =
   /import\s+(?:type\s+)?\{([^}]*)\}\s*from\s*["']([^"']+)["']/g;
 const NAMESPACE_IMPORT = /import\s+\*\s+as\s+[\w$]+\s+from\s*["']([^"']+)["']/g;
@@ -35,12 +36,15 @@ export const collectUsages = (srcDir) => {
   const usages = new Map();
 
   for (const file of files) {
-    if (!NON_UI_MODULE.test(basename(file)) && !isTask(file)) continue;
+    const isModule = NON_UI_MODULE.test(basename(file));
+
+    if (!isModule && !isTask(file) && !isHelper(file) && !isAdapter(file))
+      continue;
 
     const source = readFileSync(file, "utf8");
     const exports = new Map();
 
-    for (const [, name] of source.matchAll(EXPORT_DECLARATION)) {
+    for (const name of exportNames(source)) {
       exports.set(name, new Set());
     }
 

@@ -1,4 +1,4 @@
-import { useTranslation } from "react-i18next";
+import { useTranslation } from "~/libs/i18n/i18n";
 
 export type NoSignalProps = {
   message: string;

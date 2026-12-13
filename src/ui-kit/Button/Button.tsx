@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { observer } from "mobx-react-lite";
+import { observer } from "~/libs/state/state";
 
 import styles from "./Button.module.css";
 

@@ -1,0 +1,39 @@
+.item {
+  display: grid;
+  gap: 2px;
+  padding: 8px 10px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  background: rgb(255 255 255 / 0.03);
+  color: var(--color-text);
+  text-decoration: none;
+  transition: border-color var(--duration) ease;
+}
+
+.item:hover {
+  border-color: var(--color-plastic-edge);
+}
+
+.item:focus-visible {
+  outline: 2px solid var(--color-neon-cyan);
+  outline-offset: 2px;
+}
+
+.selected,
+.selected:hover {
+  border-color: var(--color-neon-cyan);
+  background: rgb(62 240 255 / 0.08);
+}
+
+.name {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meta {
+  color: var(--color-text-muted);
+  font-family: var(--font-osd);
+  font-size: 0.8125rem;
+}

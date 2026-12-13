@@ -1,5 +1,5 @@
-import { observer } from "mobx-react-lite";
-import { Link } from "react-router";
+import { Link } from "~/libs/router/router";
+import { observer } from "~/libs/state/state";
 
 import { usePresenter } from "./logic/usePresenter";
 

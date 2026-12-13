@@ -1,4 +1,4 @@
-import { observer } from "mobx-react-lite";
+import { observer } from "~/libs/state/state";
 
 import type { RentalCardProps } from "./logic/usePresenter";
 import { usePresenter } from "./logic/usePresenter";

@@ -1,7 +1,6 @@
-import { useTranslation } from "react-i18next";
-
-import { padCatalogNumber } from "~/App/Results/Shelf/logic/utils";
-import type { Show } from "~/App/types";
+import { padCatalogNumber } from "~/App/Results/Shelf/utils/padCatalogNumber";
+import type { Show } from "~/libs/api/types";
+import { useTranslation } from "~/libs/i18n/i18n";
 
 export type RentalCardProps = {
   show: Show;

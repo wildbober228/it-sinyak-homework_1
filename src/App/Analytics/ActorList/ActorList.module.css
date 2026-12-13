@@ -1,0 +1,14 @@
+.list {
+  display: grid;
+  gap: 18px;
+  padding: 14px;
+  border: 2px solid var(--color-plastic-edge);
+  border-radius: var(--radius-md);
+  background: var(--color-plastic);
+}
+
+.message {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-family: var(--font-osd);
+}

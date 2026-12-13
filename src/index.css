@@ -30,6 +30,9 @@
   --spine-width: 50px;
   --cover-width: 170px;
   --tape-gap: 6px;
+  --dvd-width: 160px;
+  --dvd-height: 226px;
+  --dvd-gap: 12px;
 
   --radius-sm: 4px;
   --radius-md: 10px;
@@ -44,6 +47,9 @@
     --spine-width: 40px;
     --cover-width: 140px;
     --tape-gap: 5px;
+    --dvd-width: 124px;
+    --dvd-height: 176px;
+    --dvd-gap: 6px;
   }
 }
 

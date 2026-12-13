@@ -1,6 +1,5 @@
-import { useTranslation } from "react-i18next";
-
-import type { Show } from "~/App/types";
+import type { Show } from "~/libs/api/types";
+import { useTranslation } from "~/libs/i18n/i18n";
 
 import styles from "~/App/Favorites/FavoritesMenu/FavoriteItem/FavoriteItem.module.css";
 

@@ -1,13 +1,13 @@
 import { useEffect } from "react";
 
 import { HEARTBEAT_INTERVAL_MS } from "~/App/constants";
+import { favoritesStore } from "~/App/stores/favoritesStore";
+import { serverStore } from "~/App/stores/serverStore";
+import { sessionStore } from "~/App/stores/sessionStore";
+import { restoreSession } from "~/App/tasks/restoreSession";
+import { api } from "~/libs/api/api";
 
-import { api } from "./api";
-import { favoritesStore } from "./favoritesStore";
-import { serverStore } from "./serverStore";
-import { sessionStore } from "./sessionStore";
 import { keepServerAwake } from "./tasks/keepServerAwake";
-import { restoreSession } from "./tasks/restoreSession";
 
 const deps = {
   session: sessionStore,

@@ -1,8 +1,9 @@
-import { useTranslation } from "react-i18next";
-
-import { api } from "~/App/logic/api";
-import { searchStore } from "~/App/logic/searchStore";
-import { serverStore } from "~/App/logic/serverStore";
+import { analyticsStore } from "~/App/stores/analyticsStore";
+import { searchStore } from "~/App/stores/searchStore";
+import { serverStore } from "~/App/stores/serverStore";
+import { api } from "~/libs/api/api";
+import { useTranslation } from "~/libs/i18n/i18n";
+import { time } from "~/libs/time/time";
 
 import { goToPage } from "./tasks/goToPage";
 
@@ -25,7 +26,13 @@ type PaginationViewModel = {
   goNext: () => void;
 };
 
-const deps = { search: searchStore, server: serverStore, api };
+const deps = {
+  search: searchStore,
+  server: serverStore,
+  api,
+  analytics: analyticsStore,
+  time,
+};
 
 export const usePresenter = (): PaginationViewModel => {
   const { t } = useTranslation();

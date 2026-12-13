@@ -1,6 +1,5 @@
-import { observer } from "mobx-react-lite";
-
 import { Rack } from "~/App/Results/components/Rack/Rack";
+import { observer } from "~/libs/state/state";
 
 import { usePresenter } from "./logic/usePresenter";
 

@@ -1,8 +1,9 @@
-import { useTranslation } from "react-i18next";
-
-import { api } from "~/App/logic/api";
-import { searchStore } from "~/App/logic/searchStore";
-import { serverStore } from "~/App/logic/serverStore";
+import { analyticsStore } from "~/App/stores/analyticsStore";
+import { searchStore } from "~/App/stores/searchStore";
+import { serverStore } from "~/App/stores/serverStore";
+import { api } from "~/libs/api/api";
+import { useTranslation } from "~/libs/i18n/i18n";
+import { time } from "~/libs/time/time";
 
 import { selectGenre } from "./tasks/selectGenre";
 
@@ -20,10 +21,16 @@ type GenreFilterViewModel = {
   chips: GenreChipItem[];
 };
 
-const deps = { search: searchStore, server: serverStore, api };
+const deps = {
+  search: searchStore,
+  server: serverStore,
+  api,
+  analytics: analyticsStore,
+  time,
+};
 
 export const usePresenter = (): GenreFilterViewModel => {
-  const { t, i18n } = useTranslation();
+  const { t, language } = useTranslation();
   const { genre, result } = searchStore;
   const { genres, total } = result;
 
@@ -37,7 +44,7 @@ export const usePresenter = (): GenreFilterViewModel => {
 
   const genreChips = genres
     .map(({ name, count }) => toChip(name, t(name, { ns: "genres" }), count))
-    .toSorted((a, b) => a.label.localeCompare(b.label, i18n.language));
+    .toSorted((a, b) => a.label.localeCompare(b.label, language));
 
   return {
     label: t("genreFilter.label"),

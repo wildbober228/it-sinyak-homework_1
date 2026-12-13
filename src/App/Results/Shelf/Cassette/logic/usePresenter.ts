@@ -1,11 +1,7 @@
-import { useTranslation } from "react-i18next";
-
-import { HIT_RATING } from "~/App/Results/Shelf/Cassette/constants";
-import { padCatalogNumber } from "~/App/Results/Shelf/logic/utils";
-import type { Show } from "~/App/types";
-
-import type { FavoriteToggle } from "./useFavoriteToggle";
-import { useFavoriteToggle } from "./useFavoriteToggle";
+import { HIT_RATING } from "~/App/Results/Shelf/constants";
+import { padCatalogNumber } from "~/App/Results/Shelf/utils/padCatalogNumber";
+import type { Show } from "~/libs/api/types";
+import { useTranslation } from "~/libs/i18n/i18n";
 
 import styles from "~/App/Results/Shelf/Cassette/Cassette.module.css";
 
@@ -13,6 +9,7 @@ export type CassetteProps = {
   show: Show;
   isPulledOut: boolean;
   onPullOut: () => void;
+  onChoose: () => void;
 };
 
 type CassetteViewModel = {
@@ -25,7 +22,8 @@ type CassetteViewModel = {
   coverHitLabel: string | null;
   isPressed: boolean;
   pullOut: () => void;
-  favorite: FavoriteToggle;
+  choose: () => void;
+  favoriteShow: Show;
 };
 
 const tones = [
@@ -42,10 +40,10 @@ export const usePresenter = ({
   show,
   isPulledOut,
   onPullOut,
+  onChoose,
 }: CassetteProps): CassetteViewModel => {
   const { t } = useTranslation();
   const isHit = Number(show.rating) >= HIT_RATING;
-  const favorite = useFavoriteToggle(show);
 
   return {
     className: `${styles.cassette} ${tones[show.id % tones.length]}`,
@@ -59,6 +57,7 @@ export const usePresenter = ({
     coverHitLabel: isHit ? t("shelf.coverHit") : null,
     isPressed: isPulledOut,
     pullOut: onPullOut,
-    favorite,
+    choose: onChoose,
+    favoriteShow: show,
   };
 };
